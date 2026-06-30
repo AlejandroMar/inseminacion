@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import Button from '@/components/Button.astro';
+import TeamCard from '@/components/TeamCard.astro';
+
+const teamEntries = await getCollection('team');
+const members = [...teamEntries].sort(
+  (a, b) => (a.data.order ?? 999) - (b.data.order ?? 999)
+);
+---
+
+<section id="vetresa-team" class="relative py-24 sm:py-32 bg-white overflow-hidden" >
+  <!-- Diagonal stripe texture -->
+  <div
+    class="absolute inset-0 pointer-events-none"
+    style="background-image: repeating-linear-gradient(-55deg, transparent, transparent 80px, rgba(29, 34, 93, 0.03) 80px, rgba(29, 34, 93, 0.03) 81px);"
+    aria-hidden="true"
+  ></div>
+
+  <div class="max-w-page mx-auto px-4 sm:px-6 lg:px-16 relative z-10">
+    <!-- Section header -->
+    <div class="text-center mb-16 lg:mb-24">
+      <div class="inline-flex items-center gap-3 mb-6" >
+        <div class="w-8 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+        <span class="text-brand-earth text-[11px] font-semibold tracking-[0.2em] uppercase">
+          Nuestro equipo
+        </span>
+        <div class="w-8 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+      </div>
+      <h2
+        class="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-brand-navy tracking-[-0.03em] leading-[1.08] max-w-2xl mx-auto"
+        
+      >
+        Las personas detrás de <span class="font-serif font-normal text-brand-gold italic">cada resultado</span>
+      </h2>
+      <p class="mt-6 text-brand-muted max-w-[42ch] mx-auto text-[15px] lg:text-base leading-relaxed" >
+        Profesionales apasionados por la ganadería y la biotecnología reproductiva, trabajando en campo y laboratorio.
+      </p>
+    </div>
+
+    <!-- Team grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+      {members.map((member, i) => (
+        <TeamCard
+          name={member.data.name}
+          role={member.data.role}
+          bio={member.data.bio}
+          image={member.data.image}
+          index={i}
+        />
+      ))}
+    </div>
+
+    <!-- CTA strip -->
+    <div class="mt-16 lg:mt-20 relative rounded-2xl border border-brand-navy/10 bg-brand-light overflow-hidden" >
+      <div class="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/3 w-[320px] h-[200px] bg-brand-gold/[0.06] rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-gold/40 to-transparent" aria-hidden="true"></div>
+
+      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 sm:gap-10 px-8 py-10 lg:px-12 lg:py-11">
+        <div>
+          <p class="text-brand-earth text-[11px] font-semibold tracking-[0.2em] uppercase mb-3">¿Quiere conocer más?</p>
+          <p class="text-brand-navy text-2xl sm:text-3xl font-serif italic leading-snug">
+            Hable con nuestro <em class="not-italic text-brand-gold">equipo experto</em>
+          </p>
+        </div>
+        <div class="shrink-0">
+          <Button label="Contáctenos" variant="gold" href="/contacto" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

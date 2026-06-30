@@ -1,0 +1,187 @@
+---
+import { Image } from 'astro:assets';
+
+// Set 1 — 9 images
+import Ecografia from '@/assets/ECOGRAFÍA.webp';
+import GanadoBrahmanFinca from '@/assets/GANADO_BRAHMAN_FINCA.webp';
+import HatoBrahmanRojo from '@/assets/HATO_BRAHMAN_ROJO.webp';
+import GanadoBrahmanManchado from '@/assets/GANADO_BRAHMAN_MANCHADO.webp';
+import EquipoVeterinarioManga from '@/assets/EQUIPO_VETERINARIO_MANGA.webp';
+import GanadoBrahmanConCuernos from '@/assets/GANADO_BRAHMAN_CON_CUERNOS.webp';
+import AsistenciaTecnicaGranja2 from '@/assets/ASISTENCIA_TÉCNICA_GRANJA_2.webp';
+import HatoJerseyPaisaje from '@/assets/HATO_JERSEY_PAISAJE.webp';
+import GanadoBrahmanPareja from '@/assets/GANADO_BRAHMAN_PAREJA.webp';
+
+// Set 2 — 9 images
+import GanadoHolsteinColina from '@/assets/GANADO_HOLSTEIN_COLINA.webp';
+import ExamenReproductivoHolstein from '@/assets/EXAMEN_REPRODUCTIVO_HOLSTEIN.webp';
+import TransferenciaEmbrionesequipo from '@/assets/TRANSFERENCIA_EMBRIONES_EQUIPO.webp';
+import ExamenVeterinarioHolstein1 from '@/assets/EXAMEN_VETERINARIO_HOLSTEIN_1.webp';
+import AsistenciaVeterinariaCampo from '@/assets/ASISTENCIA_VETERINARIA_CAMPO.webp';
+import LaboratorioPlatoPetri1 from '@/assets/LABORATORIO_PLATO_PETRI_1.webp';
+import TernerosCorralMadera from '@/assets/TERNEROS_CORRAL_MADERA.webp';
+import VacaHolsteinColina from '@/assets/VACA_HOLSTEIN_COLINA.webp';
+import GanadoJerseyPaisajeMontana from '@/assets/GANADO_JERSEY_PAISAJE_MONTAÑA.webp';
+
+interface Props {
+  content: {
+    heading: string;
+    subheading: string;
+  };
+}
+
+const { content } = Astro.props;
+
+const imagesSet1 = [
+  { src: Ecografia, alt: 'Ecografía reproductiva' },
+  { src: GanadoBrahmanFinca, alt: 'Ganado Brahman en finca' },
+  { src: HatoBrahmanRojo, alt: 'Hato Brahman rojo' },
+  { src: GanadoBrahmanManchado, alt: 'Ganado Brahman manchado' },
+  { src: EquipoVeterinarioManga, alt: 'Equipo veterinario en manga' },
+  { src: GanadoBrahmanConCuernos, alt: 'Ganado Brahman con cuernos' },
+  { src: AsistenciaTecnicaGranja2, alt: 'Asistencia técnica en granja' },
+  { src: HatoJerseyPaisaje, alt: 'Hato Jersey en paisaje' },
+  { src: GanadoBrahmanPareja, alt: 'Ganado Brahman pareja' },
+];
+
+const imagesSet2 = [
+  { src: GanadoHolsteinColina, alt: 'Ganado Holstein en colina' },
+  { src: ExamenReproductivoHolstein, alt: 'Examen reproductivo Holstein' },
+  { src: TransferenciaEmbrionesequipo, alt: 'Equipo de transferencia de embriones' },
+  { src: ExamenVeterinarioHolstein1, alt: 'Examen veterinario Holstein' },
+  { src: AsistenciaVeterinariaCampo, alt: 'Asistencia veterinaria en campo' },
+  { src: LaboratorioPlatoPetri1, alt: 'Laboratorio plato Petri' },
+  { src: TernerosCorralMadera, alt: 'Terneros en corral de madera' },
+  { src: VacaHolsteinColina, alt: 'Vaca Holstein en colina' },
+  { src: GanadoJerseyPaisajeMontana, alt: 'Ganado Jersey paisaje montaña' },
+];
+
+const row1 = [...imagesSet1, ...imagesSet1];
+const row2 = [...imagesSet2, ...imagesSet2];
+---
+
+<section class="relative bg-brand-navy overflow-hidden pt-[max(5rem,env(safe-area-inset-top))] sm:pt-28 md:pt-32 pb-0">
+
+  <!-- Text content -->
+  <div class="max-w-page mx-auto px-4 sm:px-6 md:px-10 lg:px-16 pb-14 sm:pb-16 md:pb-20 text-center">
+
+    <!-- Eyebrow -->
+    <div class="hero-el flex items-center justify-center gap-3 mb-8 sm:mb-10" style="--d:0">
+      <div class="w-6 h-[0.5px] bg-brand-gold/70" aria-hidden="true"></div>
+      <span class="text-[11px] sm:text-xs text-brand-earth font-semibold tracking-[0.2em] uppercase">
+        Vetresa · VetresaFIV
+      </span>
+      <div class="w-6 h-[0.5px] bg-brand-gold/70" aria-hidden="true"></div>
+    </div>
+
+    <!-- Heading -->
+    <h1
+      class="hero-el text-[2.75rem] sm:text-5xl md:text-6xl lg:text-[5rem] font-bold text-white tracking-[-0.04em] leading-[1.0] mb-6 sm:mb-8"
+      style="--d:1"
+    >
+      {content.heading}
+    </h1>
+
+    <!-- Subheading -->
+    <p
+      class="hero-el text-[15px] sm:text-base lg:text-lg text-brand-sand/75 max-w-[50ch] mx-auto leading-relaxed"
+      style="--d:2"
+    >
+      {content.subheading}
+    </p>
+
+  </div>
+
+  <!-- Gold divider -->
+  <div class="hero-el mx-auto w-px h-10 sm:h-12 bg-gradient-to-b from-brand-gold/50 to-transparent mb-0" style="--d:3" aria-hidden="true"></div>
+
+  <!-- Marquee gallery -->
+  <div class="gallery-fade flex flex-col gap-3 sm:gap-4 mt-8 sm:mt-10" aria-hidden="true">
+
+    <!-- Row 1: scrolls left -->
+    <div class="marquee-left flex gap-3 sm:gap-4 w-max">
+      {row1.map((image) => (
+        <div class="relative w-[52vw] sm:w-64 md:w-80 lg:w-96 aspect-[4/3] shrink-0 overflow-hidden ring-1 ring-white/[0.05]">
+          <Image
+            class="absolute inset-0 size-full object-cover transition-transform duration-700 hover:scale-105"
+            src={image.src}
+            alt={image.alt}
+            loading="eager"
+          />
+          <!-- Subtle dark overlay for cohesion -->
+          <div class="absolute inset-0 bg-brand-navy/15"></div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Row 2: scrolls right -->
+    <div class="marquee-right flex gap-3 sm:gap-4 w-max">
+      {row2.map((image) => (
+        <div class="relative w-[52vw] sm:w-64 md:w-80 lg:w-96 aspect-[4/3] shrink-0 overflow-hidden ring-1 ring-white/[0.05]">
+          <Image
+            class="absolute inset-0 size-full object-cover transition-transform duration-700 hover:scale-105"
+            src={image.src}
+            alt={image.alt}
+          />
+          <div class="absolute inset-0 bg-brand-navy/15"></div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+
+  <!-- Bottom fade to next section -->
+  <div class="pointer-events-none absolute bottom-0 left-0 right-0 h-28 sm:h-36 bg-gradient-to-t from-brand-navy to-transparent z-10"></div>
+
+</section>
+
+<style>
+  /* ── Text entrance animations ─────────────────────────── */
+  @keyframes hero-fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-el {
+    opacity: 0;
+    animation: hero-fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--d, 0) * 160ms + 200ms);
+  }
+
+  /* ── Marquee ──────────────────────────────────────────── */
+  @keyframes scroll-left {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  @keyframes scroll-right {
+    from { transform: translateX(-50%); }
+    to   { transform: translateX(0); }
+  }
+
+  .marquee-left {
+    animation: scroll-left 50s linear infinite;
+  }
+
+  .marquee-right {
+    animation: scroll-right 50s linear infinite;
+  }
+
+  /* ── Left/right edge fade on the gallery ─────────────── */
+  .gallery-fade {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%
+    );
+  }
+</style>

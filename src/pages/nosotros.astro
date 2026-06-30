@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import HeroVerticalLoop from '@/sections/HeroVerticalLoop.astro';
+import TimelineNuestraHistoria from '@/sections/TimelineNuestraHistoria.astro';
+import MissionVisionSection from '@/sections/MissionVisionSection.astro';
+import TeamSection from '@/sections/TeamSection.astro';
+import ContactSectionCenter from '@/sections/ContactSectionCenter.astro';
+
+const [entry] = await getCollection('aboutPage');
+const { headMetaData, hero, mission, vision } = entry.data;
+---
+
+<Layout title={headMetaData.title} description={headMetaData.description}>
+  <HeroVerticalLoop content={hero} />
+  <TimelineNuestraHistoria />
+  <MissionVisionSection content={{ mission, vision }} />
+  <TeamSection />
+  <ContactSectionCenter />
+</Layout>

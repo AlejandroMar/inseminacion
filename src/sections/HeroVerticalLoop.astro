@@ -1,0 +1,270 @@
+---
+import { Image } from 'astro:assets';
+import Button from '@/components/Button.astro';
+
+// Column 1 images
+import Ecografia from '@/assets/ECOGRAFÍA.webp';
+import GanadoBrahmanFinca from '@/assets/GANADO_BRAHMAN_FINCA.webp';
+import HatoBrahmanRojo from '@/assets/HATO_BRAHMAN_ROJO.webp';
+import GanadoBrahmanManchado from '@/assets/GANADO_BRAHMAN_MANCHADO.webp';
+import EquipoVeterinarioManga from '@/assets/EQUIPO_VETERINARIO_MANGA.webp';
+import TransferenciaEmbrionesequipo from '@/assets/TRANSFERENCIA_EMBRIONES_EQUIPO.webp';
+
+// Column 2 images
+import GanadoHolsteinColina from '@/assets/GANADO_HOLSTEIN_COLINA.webp';
+import ExamenReproductivoHolstein from '@/assets/EXAMEN_REPRODUCTIVO_HOLSTEIN.webp';
+import AsistenciaVeterinariaCampo from '@/assets/ASISTENCIA_VETERINARIA_CAMPO.webp';
+import LaboratorioPlatoPetri1 from '@/assets/LABORATORIO_PLATO_PETRI_1.webp';
+import TernerosCorralMadera from '@/assets/TERNEROS_CORRAL_MADERA.webp';
+import GanadoJerseyPaisajeMontana from '@/assets/GANADO_JERSEY_PAISAJE_MONTAÑA.webp';
+
+interface Props {
+  content: {
+    heading: string;
+    subheading: string;
+    headingAccent?: string;
+  };
+}
+
+const { content } = Astro.props;
+
+const headingParts = content.headingAccent && content.heading.includes(content.headingAccent)
+  ? content.heading.split(content.headingAccent)
+  : null;
+
+const col1Images = [
+  { src: Ecografia, alt: 'Ecografía reproductiva bovina' },
+  { src: GanadoBrahmanFinca, alt: 'Ganado Brahman en finca' },
+  { src: HatoBrahmanRojo, alt: 'Hato Brahman rojo' },
+  { src: GanadoBrahmanManchado, alt: 'Ganado Brahman manchado' },
+  { src: EquipoVeterinarioManga, alt: 'Equipo veterinario en manga' },
+  { src: TransferenciaEmbrionesequipo, alt: 'Equipo de transferencia de embriones' },
+];
+
+const col2Images = [
+  { src: GanadoHolsteinColina, alt: 'Ganado Holstein en colina' },
+  { src: ExamenReproductivoHolstein, alt: 'Examen reproductivo Holstein' },
+  { src: AsistenciaVeterinariaCampo, alt: 'Asistencia veterinaria en campo' },
+  { src: LaboratorioPlatoPetri1, alt: 'Laboratorio plato Petri' },
+  { src: TernerosCorralMadera, alt: 'Terneros en corral de madera' },
+  { src: GanadoJerseyPaisajeMontana, alt: 'Ganado Jersey en paisaje montañoso' },
+];
+
+// Duplicate for seamless infinite loop
+const col1 = [...col1Images, ...col1Images];
+const col2 = [...col2Images, ...col2Images];
+---
+
+<section class="relative bg-brand-navy overflow-hidden min-h-[100svh]">
+
+  <!-- Top shimmer -->
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-gold/60 to-transparent z-20 pointer-events-none" aria-hidden="true"></div>
+
+  <!-- Atmospheric radial glow -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-brand-gold/[0.03] rounded-full blur-3xl" aria-hidden="true"></div>
+  </div>
+
+
+
+  <div class="grid min-h-[100svh] lg:grid-cols-[1fr_0.85fr] xl:grid-cols-[1fr_0.8fr] relative z-10">
+
+    <!-- ── Left: text content ──────────────────────────── -->
+    <div class="relative  z-10 flex flex-col justify-center sm:mx-[5%] max-w-[40rem] justify-self-start px-6 sm:px-8 lg:mr-20 lg:ml-[5vw] lg:justify-self-end pt-[max(7rem,env(safe-area-inset-top))] pb-16 lg:pt-0 lg:pb-0">
+
+      <!-- Eyebrow -->
+      <div class="hero-el flex items-center gap-3 mb-9 sm:mb-10" style="--d:0">
+        <div class="w-6 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+        <span class="text-[11px] text-brand-earth font-semibold tracking-[0.2em] uppercase">
+          +13 años transformando ganaderías
+        </span>
+      </div>
+
+      <!-- Heading -->
+      <h1
+        class="hero-el font-bold text-[3.25rem] sm:text-6xl md:text-7xl lg:text-[5rem] xl:text-[5.5rem] text-white leading-[0.95] tracking-[-0.04em] mb-8 sm:mb-10"
+        style="--d:1"
+      >
+        {headingParts ? (
+          <>
+            {headingParts[0]}
+            <em class="font-serif font-normal text-brand-gold italic">{content.headingAccent}</em>
+            {headingParts[1] || ''}
+          </>
+        ) : (
+          content.heading
+        )}
+      </h1>
+
+      <!-- Subheading -->
+      <p
+        class="hero-el text-[15px] sm:text-base lg:text-[17px] text-brand-sand/80 max-w-[44ch] leading-[1.75] mb-10 sm:mb-12"
+        style="--d:3"
+      >
+        {content.subheading}
+      </p>
+
+      <!-- CTAs -->
+      <div class="hero-el flex flex-wrap gap-3" style="--d:4">
+        <Button label="Nuestros servicios" href="/servicios" variant="gold" />
+        <Button label="Contáctanos" href="/contacto" variant="secondary" />
+      </div>
+
+      <!-- Stats -->
+      <div class="hero-el mt-12 sm:mt-16 pt-8 sm:pt-10 border-t-[0.5px] border-white/[0.06]" style="--d:5">
+        <dl class="flex flex-wrap items-start gap-8 sm:gap-12 lg:gap-16">
+          <div>
+            <dt class="text-[11px] text-brand-sand/50 uppercase tracking-wide mb-1.5">Tasas de preñez</dt>
+            <dd class="text-2xl sm:text-3xl font-bold tracking-tight">
+              <span class="text-slate-300">40</span><span class="text-brand-gold font-light">–</span><span class="text-slate-300">60</span><span class="text-brand-gold font-light">%</span>
+            </dd>
+          </div>
+          <div>
+            <dt class="text-[11px] text-brand-sand/50 uppercase tracking-wide mb-1.5">Margen de ganancia</dt>
+            <dd class="text-2xl sm:text-3xl font-bold tracking-tight">
+              <span class="text-brand-gold font-light">+</span><span class="text-slate-300">25</span><span class="text-brand-gold font-light">%</span>
+            </dd>
+          </div>
+          <div class="hidden sm:block">
+            <dt class="text-[11px] text-brand-sand/50 uppercase tracking-wide mb-1.5">Proyectos int'l</dt>
+            <dd class="text-2xl sm:text-3xl font-bold tracking-tight">
+              <span class="text-slate-300">3</span><span class="text-brand-gold font-light"> países</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+    </div>
+
+    <!-- ── Right: vertical scrolling image columns ─────── -->
+    <div
+      class="relative hidden lg:block h-screen overflow-hidden"
+      aria-hidden="true"
+    >
+      <!-- Gold corner accent -->
+      <div class="absolute top-0 left-0 w-16 h-16 z-20 pointer-events-none" aria-hidden="true">
+        <div class="absolute top-0 left-0 w-full h-px bg-brand-gold/30"></div>
+        <div class="absolute top-0 left-0 h-full w-px bg-brand-gold/30"></div>
+      </div>
+
+      <!-- Thin gold vertical divider on left edge -->
+      <div class="absolute left-0 top-[10%] bottom-[10%] w-px bg-gradient-to-b from-transparent via-brand-gold/25 to-transparent z-20 pointer-events-none"></div>
+
+      <!-- Top fade -->
+      <div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-brand-navy to-transparent z-10 pointer-events-none"></div>
+      <!-- Bottom fade -->
+      <div class="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-brand-navy to-transparent z-10 pointer-events-none"></div>
+
+      <div class="grid grid-cols-2 gap-4 h-full px-6 xl:px-8">
+
+        <!-- Column 1 -->
+        <div class="loop-col-1 flex flex-col gap-4 pt-4">
+          {col1.map((image) => (
+            <div class="relative w-full aspect-[3/4] shrink-0 overflow-hidden rounded-lg ring-1 ring-white/[0.05]">
+              <Image
+                class="absolute inset-0 size-full object-cover"
+                src={image.src}
+                alt={image.alt}
+                loading="eager"
+              />
+              <div class="absolute inset-0 bg-brand-navy/20"></div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Column 2 (staggered via animation-delay) -->
+        <div class="loop-col-2 flex flex-col gap-4 pt-4">
+          {col2.map((image) => (
+            <div class="relative w-full aspect-[3/4] shrink-0 overflow-hidden rounded-lg ring-1 ring-white/[0.05]">
+              <Image
+                class="absolute inset-0 size-full object-cover"
+                src={image.src}
+                alt={image.alt}
+              />
+              <div class="absolute inset-0 bg-brand-navy/20"></div>
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Mobile image strip (visible below lg) -->
+  <div class="lg:hidden overflow-hidden relative mt-2 h-52 sm:h-64 mobile-marquee-wrap" aria-hidden="true">
+    <div class="absolute top-0 left-0 right-0 h-10 bg-gradient-to-b from-brand-navy to-transparent z-10 pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-brand-navy to-transparent z-10 pointer-events-none"></div>
+    <div class="mobile-marquee flex gap-3 w-max">
+      {[...col1Images, ...col2Images, ...col1Images, ...col2Images].map((image) => (
+        <div class="relative h-52 sm:h-64 aspect-[3/4] shrink-0 overflow-hidden rounded-lg ring-1 ring-white/[0.05]">
+          <Image
+            class="absolute inset-0 size-full object-cover"
+            src={image.src}
+            alt={image.alt}
+          />
+          <div class="absolute inset-0 bg-brand-navy/20"></div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+</section>
+
+<style>
+  /* ── Text entrance ────────────────────────────────────── */
+  @keyframes hero-fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-el {
+    opacity: 0;
+    animation: hero-fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--d, 0) * 150ms + 300ms);
+  }
+
+  /* ── Vertical loop ────────────────────────────────────── */
+  @keyframes loop-up {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-50%); }
+  }
+
+  .loop-col-1 {
+    animation: loop-up 32s linear infinite;
+  }
+
+  /* Column 2 offset via negative delay for a staggered look */
+  .loop-col-2 {
+    animation: loop-up 32s linear infinite;
+    animation-delay: -10s;
+  }
+
+  /* ── Mobile horizontal marquee ────────────────────────── */
+  @keyframes scroll-left {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .mobile-marquee {
+    animation: scroll-left 40s linear infinite;
+  }
+
+  /* ── Mobile marquee horizontal fade ──────────────────── */
+  .mobile-marquee-wrap {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 12%,
+      black 88%,
+      transparent 100%
+    );
+  }
+</style>

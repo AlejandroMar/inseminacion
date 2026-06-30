@@ -1,0 +1,364 @@
+---
+import Button from '@/components/Button.astro';
+
+interface TimelineEvent {
+  year: string;
+  title: string;
+  description: string;
+}
+
+const events: TimelineEvent[] = [
+  {
+    year: '2011',
+    title: 'El comienzo',
+    description:
+      'Vetresa nace con la visión de llevar biotecnología reproductiva de alta calidad al campo colombiano. Un equipo de profesionales apasionados por la ganadería comienza a transformar hatos en Antioquia.',
+  },
+  {
+    year: '2013',
+    title: 'Primer laboratorio',
+    description:
+      'Establecimiento del laboratorio de transferencia de embriones. Inversión en equipos de última generación y capacitación constante del equipo técnico para ofrecer tasas de preñez competitivas.',
+  },
+  {
+    year: '2015',
+    title: 'Nace VetresaFIV',
+    description:
+      'Lanzamiento de la línea especializada en FIV (Fecundación In Vitro). Expansión del portafolio con programas de aspiración folicular y producción de embriones para genética de élite.',
+  },
+  {
+    year: '2017',
+    title: 'Expansión regional',
+    description:
+      'Alianzas estratégicas con ganaderías en Valle del Cauca, Santander, Meta y Córdoba. Más de 15.000 animales atendidos anualmente con programas reproductivos integrales.',
+  },
+  {
+    year: '2019',
+    title: 'Reconocimiento nacional',
+    description:
+      'Certificaciones ICA y participación activa en programas de mejoramiento genético bovino. Colaboración con universidades para investigación aplicada en biotecnología reproductiva.',
+  },
+  {
+    year: '2021',
+    title: 'IATF a gran escala',
+    description:
+      'Implementación de Inseminación Artificial a Tiempo Fijo en hatos de más de 500 cabezas. Protocolos optimizados que permiten preñez en un solo viaje a la finca.',
+  },
+  {
+    year: '2023',
+    title: 'Software Ganadero',
+    description:
+      'Lanzamiento de la plataforma de gestión de información ganadera. Integración de trazabilidad reproductiva, registros sanitarios y análisis de productividad en tiempo real.',
+  },
+  {
+    year: '2025',
+    title: 'Más allá de las fronteras',
+    description:
+      'Primeros proyectos internacionales en Centroamérica. Consolidación como referentes en biotecnología reproductiva bovina para la región andina y el trópico.',
+  },
+];
+---
+
+<section id="vetresa-timeline" class="relative py-24 sm:py-32 lg:py-40 pb-32 sm:pb-40 lg:pb-48 bg-white overflow-hidden">
+  <!-- Square grid texture -->
+  <div
+    class="absolute inset-0 pointer-events-none"
+    style="background-image: repeating-linear-gradient(0deg, transparent, transparent 63px, rgba(29, 34, 93, 0.02) 63px, rgba(29, 34, 93, 0.02) 64px), repeating-linear-gradient(90deg, transparent, transparent 63px, rgba(29, 34, 93, 0.02) 63px, rgba(29, 34, 93, 0.02) 64px);"
+    aria-hidden="true"
+  ></div>
+
+  <div class="max-w-page xl:max-w-6xl mx-auto px-4 sm:px-6 lg:px-16 relative z-10">
+
+    <!-- Section header -->
+    <div class="text-center mb-20 lg:mb-28" data-timeline-header>
+      <div class="inline-flex items-center gap-3 mb-6" data-tl-reveal>
+        <div class="w-8 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+        <span class="text-brand-earth text-[11px] font-semibold tracking-[0.2em] uppercase">
+          +13 años de trayectoria
+        </span>
+        <div class="w-8 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+      </div>
+      <h2
+        class="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-brand-navy tracking-[-0.03em] leading-[1.08] max-w-2xl mx-auto"
+        data-tl-reveal
+      >
+        Nuestra <span class="font-serif font-normal text-brand-gold italic">historia</span>
+      </h2>
+      <p class="mt-6 text-brand-muted max-w-[38ch] mx-auto text-[15px] lg:text-base leading-relaxed" data-tl-reveal>
+        Cada hito refleja nuestro compromiso con una ganadería más eficiente y sostenible.
+      </p>
+    </div>
+
+    <!-- Timeline -->
+    <div class="relative" id="timeline-track">
+      <!-- Vertical line: left on mobile, center on desktop -->
+      <div
+        id="timeline-line"
+        class="absolute left-[11px] sm:left-3 lg:left-1/2 lg:-translate-x-px top-0 bottom-0 w-px bg-brand-gold/50"
+        aria-hidden="true"
+      ></div>
+
+      <ul class="space-y-6 sm:space-y-8 lg:space-y-12">
+        {events.map((event, index) => {
+          const isEven = index % 2 === 0;
+          return (
+            <li
+              class={`relative flex flex-col lg:flex-row lg:items-center gap-6 sm:gap-8 lg:gap-12 pl-8 lg:pl-0 ${isEven ? 'lg:flex-row-reverse' : ''}`}
+              data-timeline-item
+              data-dir={isEven ? 'right' : 'left'}
+            >
+              <!-- Content card -->
+              <div class={`flex-1 lg:max-w-[45%] pr-6 lg:pr-0 ${isEven ? 'lg:text-right lg:pl-12' : 'lg:text-left lg:pr-12'}`}>
+                <div
+                  data-timeline-card
+                  class={`timeline-card group relative rounded-2xl bg-brand-navy overflow-hidden p-6 sm:p-8 flex flex-col ${isEven ? 'lg:ml-auto' : ''}`}
+                >
+                  {/* Radial glow */}
+                  <div
+                    aria-hidden="true"
+                    class="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_115%,rgba(223,200,139,0.07)_0%,transparent_65%)] pointer-events-none transition-opacity duration-700 opacity-80 group-hover:opacity-100"
+                  ></div>
+
+                  {/* Ghost ordinal — year */}
+                  <div
+                    aria-hidden="true"
+                    class={`absolute -bottom-6 font-serif font-bold leading-none select-none pointer-events-none text-[8rem] text-brand-gold/[0.045] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:text-brand-gold/[0.09] group-hover:-translate-y-2 ${isEven ? '-left-2 group-hover:translate-x-1' : '-right-2 group-hover:-translate-x-1'}`}
+                  >
+                    {event.year}
+                  </div>
+
+                  {/* Corner flourish — mirror by alignment */}
+                  <div aria-hidden="true" class={`absolute top-0 pointer-events-none ${isEven ? 'left-0' : 'right-0'}`}>
+                    <div
+                      class={`absolute top-3 w-5 h-px from-brand-gold/50 to-transparent ${isEven ? 'left-3 bg-gradient-to-r' : 'right-3 bg-gradient-to-l'}`}
+                    ></div>
+                    <div
+                      class={`absolute top-3 w-px h-5 bg-gradient-to-b from-brand-gold/50 to-transparent ${isEven ? 'left-3' : 'right-3'}`}
+                    ></div>
+                  </div>
+
+                  {/* Gold top-edge accent — GSAP target */}
+                  <div
+                    data-timeline-accent
+                    class={`absolute top-0 w-12 h-px bg-gradient-to-r ${isEven ? 'right-0 from-transparent to-brand-gold/70' : 'left-0 from-brand-gold/70 to-transparent'}`}
+                    aria-hidden="true"
+                  ></div>
+
+                  {/* Top shimmer — sweeps in on hover */}
+                  <div
+                    aria-hidden="true"
+                    class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-gold/60 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  ></div>
+
+                  {/* Bottom shimmer */}
+                  <div
+                    aria-hidden="true"
+                    class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-gold/20 to-transparent"
+                  ></div>
+
+                  <div class="relative z-10">
+                    <span
+                      data-timeline-year
+                      class="font-serif text-3xl sm:text-4xl font-semibold italic text-brand-gold tracking-tight block mb-3 lg:hidden"
+                    >
+                      {event.year}
+                    </span>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-4 tracking-tight">
+                      {event.title}
+                    </h3>
+                    <p class="font-serif italic text-white/85 text-[15px] leading-[1.7] transition-colors duration-500 group-hover:text-white">
+                      {event.description}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dot: left on mobile (aligned with line), center on desktop -->
+              <div
+                data-timeline-dot
+                class="absolute left-[11px] top-6 sm:top-8 -translate-x-1/2 lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 w-3 h-3 lg:w-4 lg:h-4 rounded-full bg-brand-gold ring-[3px] lg:ring-4 ring-white shrink-0 z-10"
+                aria-hidden="true"
+              ></div>
+
+              <!-- Year column — opposite side of card on lg+ -->
+              <div
+                class={`hidden lg:flex flex-1 lg:max-w-[45%] items-center min-w-0 ${isEven ? 'lg:justify-end lg:pr-12' : 'lg:justify-start lg:pl-12'}`}
+              >
+                <span
+                  data-timeline-year
+                  class="font-serif text-4xl xl:text-5xl font-semibold italic text-brand-gold tracking-tight"
+                >
+                  {event.year}
+                </span>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+
+    <!-- Bottom accent + CTA -->
+    <div class="mt-20 lg:mt-28 flex flex-col items-center gap-8 pb-4" data-timeline-cta-wrapper>
+      <div
+        class="w-32 h-px bg-gradient-to-r from-transparent via-brand-gold/60 to-transparent"
+        data-timeline-bottom
+        aria-hidden="true"
+      ></div>
+      <div data-timeline-cta>
+        <Button label="Ver nuestros servicios" href="/servicios" variant="gold" />
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .timeline-card {
+    transition:
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .timeline-card:hover {
+    transform: translateY(-8px);
+    box-shadow:
+      0 40px 80px -20px rgba(29, 34, 93, 0.55),
+      0 0 0 1px rgba(223, 200, 139, 0.12),
+      0 0 60px -20px rgba(223, 200, 139, 0.15);
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function boot() {
+    const section = document.getElementById('vetresa-timeline');
+    if (!section) return;
+
+    const line = section.querySelector<HTMLElement>('#timeline-line');
+    const dots = Array.from(section.querySelectorAll<HTMLElement>('[data-timeline-dot]'));
+
+    // Position line to span exactly first dot → last dot on desktop
+    function positionLine() {
+      if (!line || dots.length < 2) return;
+
+      if (window.innerWidth >= 1024) {
+        const parent = line.parentElement!;
+        const parentRect = parent.getBoundingClientRect();
+        const firstRect = dots[0].getBoundingClientRect();
+        const lastRect = dots[dots.length - 1].getBoundingClientRect();
+
+        line.style.top = `${firstRect.top + firstRect.height / 2 - parentRect.top}px`;
+        line.style.bottom = `${parentRect.bottom - lastRect.top - lastRect.height / 2}px`;
+      } else {
+        line.style.top = '';
+        line.style.bottom = '';
+      }
+    }
+
+    positionLine();
+    window.addEventListener('resize', positionLine);
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set(
+        section.querySelectorAll(
+          '[data-tl-reveal], [data-timeline-card], [data-timeline-dot], [data-timeline-year], [data-timeline-accent], [data-timeline-bottom], [data-timeline-cta], #timeline-line'
+        ),
+        { clearProps: 'all' }
+      );
+      return;
+    }
+
+    // Header — stagger fade-up
+    gsap.from(section.querySelectorAll('[data-tl-reveal]'), {
+      y: 30,
+      opacity: 0,
+      stagger: 0.15,
+      duration: 0.9,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: section.querySelector('[data-timeline-header]'),
+        start: 'top 82%',
+      },
+    });
+
+    // Vertical line — scrubbed scaleY draw
+    if (line) {
+      gsap.set(line, { transformOrigin: 'top center', scaleY: 0 });
+      gsap.to(line, {
+        scaleY: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section.querySelector('#timeline-track'),
+          start: 'top 70%',
+          end: 'bottom 60%',
+          scrub: 0.8,
+        },
+      });
+    }
+
+    // Per-item animations — desktop and mobile via matchMedia
+    const mm = gsap.matchMedia();
+
+    const animateItem = (item: HTMLElement, xFrom: number) => {
+      const card = item.querySelector<HTMLElement>('[data-timeline-card]');
+      const accent = item.querySelector<HTMLElement>('[data-timeline-accent]');
+      const years = Array.from(item.querySelectorAll<HTMLElement>('[data-timeline-year]'));
+      const dot = item.querySelector<HTMLElement>('[data-timeline-dot]');
+      if (!card || !accent || years.length === 0 || !dot) return;
+
+      gsap
+        .timeline({ scrollTrigger: { trigger: item, start: 'top 78%' } })
+        .from(card, { x: xFrom, opacity: 0, duration: 0.85, ease: 'power3.out' })
+        .from(accent, { width: 0, duration: 0.55, ease: 'power2.out' }, '-=0.65')
+        .from(years, { opacity: 0, y: 12, duration: 0.45, ease: 'power2.out' }, '<0.08')
+        .from(dot, { scale: 0, opacity: 0, duration: 0.5, ease: 'back.out(2.5)' }, '-=0.45');
+    };
+
+    mm.add('(min-width: 1024px)', () => {
+      section.querySelectorAll<HTMLElement>('[data-timeline-item]').forEach((item) => {
+        animateItem(item, item.dataset.dir === 'right' ? 60 : -60);
+      });
+    });
+
+    mm.add('(max-width: 1023px)', () => {
+      section.querySelectorAll<HTMLElement>('[data-timeline-item]').forEach((item) => {
+        animateItem(item, 28);
+      });
+    });
+
+    // Bottom accent — scaleX reveal
+    const bottomAccent = section.querySelector<HTMLElement>('[data-timeline-bottom]');
+    if (bottomAccent) {
+      gsap.set(bottomAccent, { transformOrigin: 'center center', scaleX: 0, opacity: 0 });
+      gsap.to(bottomAccent, {
+        scaleX: 1,
+        opacity: 1,
+        duration: 0.8,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: bottomAccent, start: 'top 90%' },
+      });
+    }
+
+    // CTA button — fade-up reveal when scrolled into view
+    const ctaWrapper = section.querySelector<HTMLElement>('[data-timeline-cta-wrapper]');
+    const cta = section.querySelector<HTMLElement>('[data-timeline-cta]');
+    if (ctaWrapper && cta) {
+      gsap.fromTo(
+        cta,
+        { opacity: 0, y: 16 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: ctaWrapper, start: 'top 92%' },
+        }
+      );
+    }
+  }
+
+  boot();
+</script>

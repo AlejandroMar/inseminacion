@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import BlogPageHero from '@/sections/BlogPageHero.astro';
+import BlogCard from '@/components/BlogCard.astro';
+import ContactSectionCenter from '@/sections/ContactSectionCenter.astro';
+import { routes } from '@/ui';
+
+const [indexEntry] = await getCollection('blogIndex');
+const { headMetaData, hero } = indexEntry.data;
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+---
+
+<Layout title={headMetaData.title} description={headMetaData.description}>
+  <BlogPageHero content={hero} />
+  <section class="py-20 sm:py-28 bg-white">
+    <div class="max-w-page mx-auto px-4 sm:px-6 lg:px-16">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 items-stretch" >
+        {posts.map((post, i) => (
+          <div class="h-full" >
+            <BlogCard
+              title={post.data.title}
+              description={post.data.headMetaData.description}
+              href={`${routes.blog}/${post.id}`}
+              pubDate={post.data.pubDate}
+              tags={post.data.tags ?? []}
+              coverImage={post.data.coverImage}
+              coverImageAlt={post.data.coverImageAlt ?? post.data.title}
+              index={i}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <ContactSectionCenter />
+</Layout>

@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import bgImage from '@/assets/MANEJO_GANADO_WIDE.webp';
+---
+
+<section class="relative bg-brand-navy overflow-hidden">
+
+  <!-- Background landscape -->
+  <div class="absolute inset-0 pointer-events-none select-none">
+    <Image
+      src={bgImage}
+      alt=""
+      class="w-full h-full object-cover opacity-25 object-top"
+      widths={[1280, 1920]}
+      sizes="100vw"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-brand-navy/70 via-brand-navy/50 to-brand-navy/80"></div>
+  </div>
+
+
+
+  <!-- Main content -->
+  <div class="relative z-10 max-w-page mx-auto px-6 lg:px-16 pt-24 lg:pt-36">
+
+    <!-- Top: heading + context -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 mb-20 lg:mb-28" >
+      <div >
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-6 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+          <span class="text-brand-earth text-[11px] font-semibold tracking-[0.2em] uppercase">Resultados</span>
+        </div>
+        <h2 class="text-4xl sm:text-5xl lg:text-6xl xl:text-[4rem] font-bold text-white tracking-[-0.03em] leading-[1.05]">
+          Números que<br class="hidden sm:block" />
+          respaldan<br />
+          <em class="font-serif font-normal text-brand-gold italic">cada decisión</em>
+        </h2>
+      </div>
+
+      <div class="lg:pt-8" >
+        <p class="text-brand-sand/60 text-[15px] lg:text-base leading-relaxed max-w-[48ch]">
+          Más de una década transformando la ganadería colombiana con resultados
+          verificables en Antioquia, Córdoba y Magdalena Medio. Nuestra
+          experiencia también trasciende fronteras.
+        </p>
+
+        <!-- International presence box -->
+        <div class="mt-10 border border-white/[0.08] bg-white/[0.03] p-6">
+          <span class="text-white/40 text-[10px] font-semibold tracking-[0.25em] uppercase block mb-4">
+            Presencia Internacional
+          </span>
+          <div class="flex items-center gap-6 lg:gap-8">
+            {['Argentina', 'Brasil', 'Paraguay'].map((country) => (
+              <span class="text-white/80 text-sm lg:text-base tracking-wide font-medium">
+                {country}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats strip — semi-transparent overlay -->
+  <div class="relative z-10">
+    <div class="bg-brand-navy/60 backdrop-blur-sm border-t-[0.5px] border-b-[0.5px] border-white/[0.06]">
+      <div class="max-w-page mx-auto px-6 lg:px-16">
+        <div class="grid grid-cols-2 lg:grid-cols-4" >
+
+          <div class="stat-cell py-10 lg:py-14" >
+            <div class="stat-number">
+              13<sup class="text-brand-gold text-[0.4em] font-light ml-0.5 align-super">+</sup>
+            </div>
+            <div class="stat-label">
+              Años de<br />experiencia
+            </div>
+          </div>
+
+          <div class="stat-cell py-10 lg:py-14 border-l-[0.5px] border-white/[0.06]" >
+            <div class="stat-number">
+              <span class="text-white/50">40</span><span class="text-brand-gold/60 text-[0.45em] font-light mx-1.5 align-middle">→</span>60<sup class="text-brand-gold text-[0.4em] font-light ml-0.5 align-super">%</sup>
+            </div>
+            <div class="stat-label">
+              Aumento en<br />tasa de preñez
+            </div>
+          </div>
+
+          <div class="stat-cell py-10 lg:py-14 border-t-[0.5px] lg:border-t-0 lg:border-l-[0.5px] border-white/[0.06]" >
+            <div class="stat-number">
+              <span class="text-brand-gold font-light">+</span>25<sup class="text-brand-gold text-[0.4em] font-light ml-0.5 align-super">%</sup>
+            </div>
+            <div class="stat-label">
+              Incremento en<br />margen de ganancia
+            </div>
+          </div>
+
+          <div class="stat-cell py-10 lg:py-14 border-l-[0.5px] border-t-[0.5px] lg:border-t-0 border-white/[0.06]" >
+            <div class="stat-number">
+              <span class="text-white/50">15</span><span class="text-brand-gold/60 text-[0.45em] font-light mx-1.5 align-middle">→</span>13
+            </div>
+            <div class="stat-label">
+              Meses entre<br />partos
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+
+</section>
+
+<style>
+  .stat-number {
+    @apply text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-6xl font-bold text-white tracking-tighter leading-none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-label {
+    @apply text-white/30 text-[10px] sm:text-[11px] font-semibold tracking-[0.15em] uppercase mt-4 leading-snug;
+  }
+
+  .stat-cell {
+    @apply px-4 lg:px-8 first:pl-0;
+  }
+
+  .stat-cell:nth-child(3) {
+    @apply pl-0 lg:pl-8;
+  }
+</style>

@@ -1,0 +1,92 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  pubDate: Date;
+  tags?: string[];
+  index?: number;
+  coverImage?: ImageMetadata;
+  coverImageAlt?: string;
+}
+
+const {
+  title,
+  description,
+  href,
+  pubDate,
+  tags = [],
+  index = 0,
+  coverImage,
+  coverImageAlt = '',
+} = Astro.props;
+
+const ordinal = String(index + 1).padStart(2, '0');
+const formattedDate = pubDate.toLocaleDateString('es-CO', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+});
+---
+
+<a
+  href={href}
+  class="group flex flex-col h-full bg-white rounded-2xl overflow-hidden border border-brand-navy/[0.07] hover:border-brand-gold/40 hover:shadow-[0_20px_52px_-12px_rgba(29,34,93,0.16)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/50 focus-visible:ring-offset-4"
+>
+  {coverImage ? (
+    <div class="relative aspect-[3/2] shrink-0 overflow-hidden">
+      <Image
+        src={coverImage}
+        alt={coverImageAlt}
+        class="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+        widths={[400, 560, 720]}
+        sizes="(max-width: 768px) 78vw, (max-width: 1024px) 50vw, 25vw"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true"></div>
+    </div>
+  ) : (
+    <div
+      class="h-[3px] bg-gradient-to-r from-brand-gold via-brand-gold/70 to-transparent origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+      aria-hidden="true"
+    ></div>
+  )}
+
+  <div class="flex flex-col flex-1 p-5 lg:p-6">
+    <div class="flex items-start justify-between mb-3">
+      <span class="text-[11px] uppercase tracking-[0.18em] font-semibold text-brand-earth">
+        {formattedDate}
+      </span>
+      <span class="font-serif text-5xl font-bold leading-none text-brand-navy/[0.06] select-none -mt-1" aria-hidden="true">
+        {ordinal}
+      </span>
+    </div>
+
+    {tags.length > 0 && (
+      <div class="flex flex-wrap gap-1.5 mb-3">
+        {tags.slice(0, 2).map((tag) => (
+          <span class="text-[10px] font-semibold tracking-[0.1em] uppercase px-2.5 py-1 rounded-full bg-brand-navy/[0.05] text-brand-muted group-hover:bg-brand-gold/[0.14] group-hover:text-brand-earth transition-colors duration-300">
+            {tag}
+          </span>
+        ))}
+      </div>
+    )}
+
+    <h3 class="font-bold text-brand-navy text-[1.05rem] leading-snug mb-2 line-clamp-2 group-hover:text-brand-primary transition-colors duration-300">
+      {title}
+    </h3>
+
+    <p class="text-brand-muted text-[13.5px] leading-relaxed line-clamp-2 flex-1">
+      {description}
+    </p>
+
+    <div class="flex items-center gap-2 mt-4 pt-4 border-t border-brand-navy/[0.06]">
+      <span class="text-sm font-semibold text-brand-navy group-hover:text-brand-gold transition-colors duration-300">
+        Leer artículo
+      </span>
+      <span class="text-brand-gold translate-x-0 group-hover:translate-x-1.5 transition-transform duration-300" aria-hidden="true">→</span>
+    </div>
+  </div>
+</a>

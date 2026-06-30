@@ -1,0 +1,65 @@
+---
+import { routes } from '@/ui';
+import ServiceCard from '@/components/ServiceCard.astro';
+import Button from '@/components/Button.astro';
+
+
+
+const { content } = Astro.props;
+
+---
+
+<section class="py-20 sm:py-28 lg:py-40 bg-white">
+  <div class="max-w-page mx-auto px-4 sm:px-6 lg:px-16">
+
+    <!-- Section header -->
+    <div class="flex flex-col lg:flex-row lg:items-end gap-10 lg:gap-20 mb-16 lg:mb-24" >
+
+      <div class="flex-1" >
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-6 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+          <span class="text-brand-earth text-[11px] font-semibold tracking-[0.2em] uppercase">
+            Lo que hacemos
+          </span>
+        </div>
+        <h2 class="text-4xl md:text-5xl lg:text-[3.5rem] font-bold text-brand-navy tracking-[-0.03em] leading-[1.08]">
+          Soluciones integrales<br class="hidden md:block" /><span class="font-serif font-normal text-brand-gold italic ml-1 lg:ml-0">para tu ganadería</span>
+        </h2>
+      </div>
+
+      <div class="lg:max-w-xs" >
+        <p class="text-brand-muted leading-relaxed mb-6 text-[15px] lg:text-base max-w-[52ch] lg:max-w-none">
+          Programas personalizados pensados en las condiciones reales del productor colombiano.
+        </p>
+        <Button label="Ver todos los servicios" href={routes.servicios} variant="outline" />
+      </div>
+
+    </div>
+
+    <!-- Service cards grid + Ver todos CTA (shared reveal container so bottom button animates in) -->
+    <div >
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 items-stretch">
+        {content.map((service, i) => {
+          return (
+            <div class="h-full" >
+              <ServiceCard
+                title={service.data.title}
+                summary={service.data.summary}
+                href={`${routes.servicios}/${service.id}`}
+                image={service.data.image}
+                imageAlt={`${service.data.title} — Vetresa`}
+                index={i}
+              />
+            </div>
+          );
+        })}
+      </div>
+
+      <!-- Ver todos CTA — pill button sobre fondo claro (variant outline, estilo guía) -->
+      <div class="flex justify-center mt-12 lg:mt-16" >
+        <Button label="Ver todos los servicios" href={routes.servicios} variant="outline" />
+      </div>
+    </div>
+
+  </div>
+</section>

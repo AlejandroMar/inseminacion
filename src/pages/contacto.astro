@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import ContactSection from '@/sections/ContactSection.astro';
+
+const [entry] = await getCollection('contactPage');
+const { headMetaData } = entry.data;
+---
+
+<Layout title={headMetaData.title} description={headMetaData.description}>
+  <div class="h-16 lg:h-20 bg-brand-navy" aria-hidden="true"></div>
+  <ContactSection />
+</Layout>

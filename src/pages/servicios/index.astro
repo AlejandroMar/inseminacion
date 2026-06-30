@@ -1,0 +1,35 @@
+---
+import { getCollection, getEntries } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import ServicesPageHero from '@/sections/ServicesPageHero.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import ContactSectionCenter from '@/sections/ContactSectionCenter.astro';
+import { routes } from '@/ui';
+
+const [indexEntry] = await getCollection('servicesIndex');
+const { headMetaData, hero, services } = indexEntry.data;
+const servicesList = await getEntries(services);
+---
+
+<Layout title={headMetaData.title} description={headMetaData.description}>
+  <ServicesPageHero content={hero} />
+  <section class="py-20 sm:py-28 bg-white">
+    <div class="max-w-page mx-auto px-4 sm:px-6 lg:px-16">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 items-stretch" >
+        {servicesList.map((service, i) => (
+          <div class="h-full" >
+            <ServiceCard
+              title={service.data.title}
+              summary={service.data.summary}
+              href={`${routes.servicios}/${service.id}`}
+              image={service.data.image}
+              imageAlt={`${service.data.title} — Vetresa`}
+              index={i}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <ContactSectionCenter />
+</Layout>

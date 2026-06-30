@@ -1,0 +1,33 @@
+---
+import { getCollection, getEntries } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import Hero from '@/sections/Hero.astro';
+import Marquee from '@/components/Marquee.astro';
+import ChallengesSection from '@/sections/ChallengesSection.astro';
+import AboutSection from '@/sections/AboutSection.astro';
+import ServicesSection from '@/sections/ServicesSection.astro';
+import ResultsSection from '@/sections/ResultsSection.astro';
+import TestimonialsSection from '@/sections/TestimonialsSection.astro';
+import PurposeSection from '@/sections/PurposeSection.astro';
+import ContactSection from '@/sections/ContactSection.astro';
+import LatestArticlesSection from '@/sections/LatestArticlesSection.astro';
+
+const [entry] = await getCollection('homePage');
+const { headMetaData, hero, about, purpose, services, testimonials, marquee } = entry.data;
+
+const servicesList = await getEntries(services);
+const testimonialsList = await getEntries(testimonials);
+---
+
+<Layout title={headMetaData.title} description={headMetaData.description}>
+  <Hero content={hero} />
+  <Marquee content={marquee} />
+  <ChallengesSection />
+  <AboutSection content={about}/>
+  <ServicesSection content={servicesList} />
+  <ResultsSection />
+  <TestimonialsSection content={testimonialsList} />
+  <PurposeSection content={purpose} />
+  <ContactSection />
+  <LatestArticlesSection />
+</Layout>

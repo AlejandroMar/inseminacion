@@ -1,0 +1,64 @@
+---
+interface Props {
+  content: string[];
+  duration?: number;
+}
+
+const { content, duration = 30 } = Astro.props;
+---
+
+<div class="marquee-wrapper relative overflow-hidden bg-brand-navy" aria-hidden="true">
+
+  <!-- Top border: gradient gold glow -->
+  <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-gold/50 to-transparent pointer-events-none z-10"></div>
+  <!-- Bottom border: very subtle -->
+  <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.05] to-transparent pointer-events-none z-10"></div>
+
+  <!-- Right fade -->
+  <div class="absolute right-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-l from-brand-navy to-transparent z-10 pointer-events-none"></div>
+
+  <!-- Scrolling track -->
+  <div class="marquee-track flex" style={`--marquee-duration: ${duration}s`}>
+
+    <!-- First set -->
+    <div class="marquee-content flex shrink-0 items-center py-3.5 sm:py-4">
+      {content.map((text) => (
+        <span class="flex shrink-0 items-center whitespace-nowrap">
+          <span class="text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase text-brand-sand/50 px-6 sm:px-8">
+            {text}
+          </span>
+          <span class="text-brand-gold/35 text-[7px] shrink-0 leading-none" aria-hidden="true">✦</span>
+        </span>
+      ))}
+    </div>
+
+    <!-- Duplicate for seamless loop -->
+    <div class="marquee-content flex shrink-0 items-center py-3.5 sm:py-4" aria-hidden="true">
+      {content.map((text) => (
+        <span class="flex shrink-0 items-center whitespace-nowrap">
+          <span class="text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] uppercase text-brand-sand/50 px-6 sm:px-8">
+            {text}
+          </span>
+          <span class="text-brand-gold/35 text-[7px] shrink-0 leading-none" aria-hidden="true">✦</span>
+        </span>
+      ))}
+    </div>
+
+  </div>
+</div>
+
+<style>
+  .marquee-track {
+    animation: marquee-scroll var(--marquee-duration, 30s) linear infinite;
+    width: max-content;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+</style>

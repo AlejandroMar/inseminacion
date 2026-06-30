@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Layout from '@/layouts/Layout.astro';
+import ServiceDetailHero from '@/sections/ServiceDetailHero.astro';
+import ContactSectionCenter from '@/sections/ContactSectionCenter.astro';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((s) => ({ params: { slug: s.id }, props: { service: s } }));
+}
+
+const { service } = Astro.props;
+const { Content } = await render(service);
+const { headMetaData, title, summary, image } = service.data;
+
+// OG image: derive from service image for social sharing
+const optimizedImage = await getImage({ src: image, width: 1200, height: 630, format: 'webp' });
+const ogImage = new URL(optimizedImage.src, Astro.site).toString();
+---
+
+<Layout
+  title={headMetaData.title}
+  description={headMetaData.description}
+  ogImage={ogImage}
+>
+  <ServiceDetailHero title={title} summary={summary} image={image} />
+  <section class="py-16 sm:pt-24 bg-white" >
+    <div class="max-w-page mx-auto px-4 sm:px-6 lg:px-16">
+      <div
+        class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-brand-navy prose-headings:tracking-tight prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-p:text-brand-muted prose-p:leading-relaxed prose-ul:my-6 prose-li:my-1 prose-a:text-brand-blue prose-a:no-underline hover:prose-a:underline"
+        
+      >
+        <Content />
+      </div>
+    </div>
+  </section>
+  <ContactSectionCenter />
+</Layout>

@@ -1,0 +1,1138 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Button from '@/components/Button.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
+import TestimonialCard from '@/components/TestimonialCard.astro';
+import Marquee from '@/components/Marquee.astro';
+import BlogCard from '@/components/BlogCard.astro';
+import imgSample1 from '@/assets/TRANSFERENCIA_EMBRIONES_VETRESA.webp';
+import imgSample2 from '@/assets/ECOGRAFÍA_REPRODUCTIVA_CAMPO.webp';
+import imgSample3 from '@/assets/ASESORÍA_REUNIÓN_VETRESA_1.webp';
+
+const colors = [
+  { name: 'Navy', token: 'brand-navy', hex: '#1d225d', light: false },
+  { name: 'Dark', token: 'brand-dark', hex: '#202455', light: false },
+  { name: 'Primary', token: 'brand-primary', hex: '#333B79', light: false },
+  { name: 'Muted', token: 'brand-muted', hex: '#6B719C', light: false },
+  { name: 'Blue', token: 'brand-blue', hex: '#217BCC', light: false },
+  { name: 'Light', token: 'brand-light', hex: '#F0F2FA', light: true },
+  { name: 'Sand', token: 'brand-sand', hex: '#D4C4B0', light: true },
+  { name: 'Gold', token: 'brand-gold', hex: '#DFC88B', light: true },
+  { name: 'Earth', token: 'brand-earth', hex: '#A38A69', light: false },
+];
+
+const cssVars = [
+  { name: '--color-brand', hex: '#333B79' },
+  { name: '--color-gold', hex: '#DFC88B' },
+  { name: '--color-sand', hex: '#D4C4B0' },
+  { name: '--color-earth', hex: '#A38A69' },
+];
+
+const marqueeItems = [
+  'Gerencia reproductiva',
+  'Chequeos con ecografía',
+  'Transferencia de embriones',
+  'IATF',
+  'Aspiración folicular',
+  'Maquila de embriones',
+  'Venta de genética',
+];
+
+const sampleServices = [
+  { title: 'Gerencia de programas reproductivos', summary: 'Diseño y gestión integral de programas reproductivos adaptados a cada hato.', href: '#', image: imgSample3, imageAlt: 'Asesoría técnica Vetresa' },
+  { title: 'Chequeos reproductivos con ecografía', summary: 'Diagnóstico reproductivo temprano con tecnología de punta.', href: '#', image: imgSample2, imageAlt: 'Ecografía reproductiva en campo' },
+  { title: 'Transferencia de embriones', summary: 'Multiplicación genética de donantes élite con protocolos de alta eficiencia.', href: '#', image: imgSample1, imageAlt: 'Transferencia de embriones Vetresa' },
+];
+
+const sampleTestimonials = [
+  { author: 'Andrés Villalba', location: 'Meta, Colombia', rating: 5, body: 'Llevamos tres años trabajando con Vetresa en la gerencia de nuestro programa reproductivo. Los indicadores del hato han mejorado notablemente y ahora tenemos datos claros para tomar decisiones.' },
+  { author: 'Luz Patricia Gómez', location: 'Córdoba, Colombia', rating: 5, body: 'La transferencia de embriones que realizó el equipo de Vetresa superó nuestras expectativas. Logramos preñeces de razas elite que no creíamos posibles en nuestra finca.' },
+  { author: 'Carlos Mendoza', location: 'Casanare, Colombia', rating: 5, body: 'El software ganadero y el seguimiento continuo de Vetresa transformaron la gestión de nuestra hacienda. Ahora tomamos decisiones con datos reales.' },
+];
+
+const sampleBlogPosts = [
+  {
+    title: 'Biotecnología reproductiva: el futuro de la ganadería',
+    description: 'Cómo las técnicas avanzadas están transformando la eficiencia y rentabilidad de los hatos ganaderos en Colombia.',
+    href: '#',
+    pubDate: new Date('2023-11-15T00:00:00Z'),
+    tags: ['Biotecnología', 'Eficiencia'],
+    coverImage: imgSample1,
+    coverImageAlt: 'Biotecnología reproductiva'
+  },
+  {
+    title: '5 beneficios de la ecografía reproductiva',
+    description: 'Diagnóstico temprano, precisión y rentabilidad: por qué la ecografía es indispensable en la gestión de su hato.',
+    href: '#',
+    pubDate: new Date('2024-01-20T00:00:00Z'),
+    tags: ['Ecografía', 'Diagnóstico'],
+    coverImage: imgSample2,
+    coverImageAlt: 'Ecografía reproductiva'
+  }
+];
+
+const sampleChallenges = [
+  'Capacitación insuficiente en el campo',
+  'Alta rotación del recurso humano técnico',
+  'Gestión deficiente de la información productiva',
+  'Costos de producción elevados y poco controlados',
+];
+---
+
+<Layout title="Guía de Estilos | Vetresa" description="Sistema de diseño y guía de estilos del sitio Vetresa." noindex>
+
+  <!-- ════════════════════════════════════════════════════════
+       1. HERO / INTRO
+       ════════════════════════════════════════════════════════ -->
+  <section class="relative bg-brand-navy pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-brand-gold/[0.03] rounded-full blur-3xl"></div>
+    </div>
+    <div class="relative z-10 max-w-page mx-auto px-6 lg:px-16">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-6 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+        <span class="text-[11px] text-brand-earth font-semibold tracking-[0.2em] uppercase">Design System</span>
+      </div>
+      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold text-white tracking-[-0.04em] leading-[1.05]">
+        Guía de <em class="font-serif font-normal text-brand-gold italic">Estilos</em>
+      </h1>
+      <p class="text-brand-sand/70 text-lg leading-relaxed max-w-[55ch] mt-6">
+        Referencia visual del sistema de diseño de Vetresa. Tokens de color, tipografía, componentes, patrones decorativos y animaciones que conforman la identidad visual del sitio.
+      </p>
+      <div class="gold-line max-w-[200px] mt-10"></div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════════════
+       2. COLOR PALETTE
+       ════════════════════════════════════════════════════════ -->
+  <section class="py-28 lg:py-36 bg-white">
+    <div class="max-w-page mx-auto px-6 lg:px-16">
+
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-6 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+        <span class="text-brand-earth text-[11px] font-semibold tracking-[0.2em] uppercase">01</span>
+      </div>
+      <h2 class="text-4xl lg:text-5xl font-bold text-brand-navy tracking-[-0.03em] leading-[1.08] mb-4">
+        Paleta de color
+      </h2>
+      <p class="text-brand-muted leading-relaxed max-w-[55ch] mb-16">
+        Todos los colores se definen como tokens de Tailwind bajo el prefijo <code class="text-sm bg-brand-light px-1.5 py-0.5 rounded">brand-*</code> y como custom properties en <code class="text-sm bg-brand-light px-1.5 py-0.5 rounded">:root</code>.
+      </p>
+
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-6">Tailwind Tokens</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 mb-16">
+        {colors.map((c) => (
+          <div class="group">
+            <div
+              class="aspect-[4/3] rounded-xl flex items-end p-4 transition-transform duration-300 group-hover:scale-[1.02]"
+              style={`background: ${c.hex}`}
+            >
+              <span class={`text-[10px] font-mono tracking-wide opacity-70 ${c.light ? 'text-brand-navy' : 'text-white'}`}>{c.hex}</span>
+            </div>
+            <div class="mt-3">
+              <span class="text-sm font-semibold text-brand-navy block">{c.name}</span>
+              <span class="text-xs text-brand-muted font-mono">{c.token}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-6">CSS Custom Properties</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        {cssVars.map((v) => (
+          <div class="flex items-center gap-4 p-4 border border-brand-navy/[0.06] rounded-lg">
+            <div class="w-10 h-10 rounded-lg shrink-0" style={`background: ${v.hex}`}></div>
+            <div>
+              <span class="text-xs font-mono text-brand-navy block">{v.name}</span>
+              <span class="text-[11px] text-brand-muted font-mono">{v.hex}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ════════════════════════════════════════════════════════
+       3. TYPOGRAPHY
+       ════════════════════════════════════════════════════════ -->
+  <section class="py-28 lg:py-36 bg-brand-light">
+    <div class="max-w-page mx-auto px-6 lg:px-16">
+
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-6 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+        <span class="text-brand-earth text-[11px] font-semibold tracking-[0.2em] uppercase">02</span>
+      </div>
+      <h2 class="text-4xl lg:text-5xl font-bold text-brand-navy tracking-[-0.03em] leading-[1.08] mb-4">
+        Tipografía
+      </h2>
+      <p class="text-brand-muted leading-relaxed max-w-[55ch] mb-16">
+        Dos familias tipográficas: <strong class="text-brand-navy">Outfit</strong> (sans-serif) para todo el contenido y UI, y <strong class="text-brand-navy">Playfair Display</strong> (serif) para acentos decorativos en itálica.
+      </p>
+
+      <!-- Font families -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
+        <div class="p-8 bg-white rounded-xl border border-brand-navy/[0.06]">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-4">Sans-serif</span>
+          <p class="font-sans text-5xl font-bold text-brand-navy tracking-tight leading-none mb-4">Outfit</p>
+          <p class="font-sans text-brand-muted text-sm leading-relaxed mb-6">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br/>abcdefghijklmnopqrstuvwxyz<br/>0123456789</p>
+          <div class="flex flex-wrap gap-3">
+            {[
+              { w: 'font-light', l: '300' },
+              { w: 'font-normal', l: '400' },
+              { w: 'font-medium', l: '500' },
+              { w: 'font-semibold', l: '600' },
+              { w: 'font-bold', l: '700' },
+            ].map((f) => (
+              <span class={`text-sm text-brand-navy ${f.w} px-3 py-1.5 bg-brand-light rounded-full`}>
+                {f.l}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div class="p-8 bg-white rounded-xl border border-brand-navy/[0.06]">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-4">Serif</span>
+          <p class="font-serif text-5xl font-bold text-brand-navy tracking-tight leading-none mb-4 italic">Playfair</p>
+          <p class="font-serif text-brand-muted text-sm leading-relaxed mb-6 italic">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br/>abcdefghijklmnopqrstuvwxyz<br/>0123456789</p>
+          <div class="flex flex-wrap gap-3">
+            {[
+              { w: 'font-normal', l: '400' },
+              { w: 'font-medium', l: '500' },
+              { w: 'font-semibold', l: '600' },
+              { w: 'font-bold', l: '700' },
+            ].map((f) => (
+              <span class={`text-sm text-brand-navy font-serif italic ${f.w} px-3 py-1.5 bg-brand-light rounded-full`}>
+                {f.l}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Heading scale -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-8">Escala de Encabezados</h3>
+      <div class="space-y-10 mb-20">
+        <div class="flex flex-col lg:flex-row lg:items-baseline gap-4 lg:gap-8 pb-8 border-b border-brand-navy/[0.06]">
+          <span class="text-[11px] font-mono text-brand-muted shrink-0 lg:w-48">H1 · text-7xl · bold</span>
+          <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold text-brand-navy tracking-[-0.04em] leading-[1.05]">Ganadería eficiente</h1>
+        </div>
+        <div class="flex flex-col lg:flex-row lg:items-baseline gap-4 lg:gap-8 pb-8 border-b border-brand-navy/[0.06]">
+          <span class="text-[11px] font-mono text-brand-muted shrink-0 lg:w-48">H2 · text-5xl · bold</span>
+          <h2 class="text-4xl sm:text-5xl font-bold text-brand-navy tracking-[-0.03em] leading-[1.08]">Números que respaldan</h2>
+        </div>
+        <div class="flex flex-col lg:flex-row lg:items-baseline gap-4 lg:gap-8 pb-8 border-b border-brand-navy/[0.06]">
+          <span class="text-[11px] font-mono text-brand-muted shrink-0 lg:w-48">H3 · text-3xl · bold</span>
+          <h3 class="text-2xl sm:text-3xl font-bold text-brand-navy tracking-[-0.02em] leading-snug">Soluciones integrales</h3>
+        </div>
+        <div class="flex flex-col lg:flex-row lg:items-baseline gap-4 lg:gap-8 pb-8 border-b border-brand-navy/[0.06]">
+          <span class="text-[11px] font-mono text-brand-muted shrink-0 lg:w-48">H4 · text-xl · semibold</span>
+          <h4 class="text-lg sm:text-xl font-semibold text-brand-navy leading-snug">Transferencia de embriones</h4>
+        </div>
+      </div>
+
+      <!-- Serif accent pattern -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-8">Acento Serif</h3>
+      <div class="p-8 bg-white rounded-xl border border-brand-navy/[0.06] mb-20">
+        <p class="text-[11px] font-mono text-brand-muted mb-4">Patrón: &lt;em class="font-serif font-normal italic text-brand-gold"&gt;</p>
+        <h2 class="text-4xl sm:text-5xl font-bold text-brand-navy tracking-[-0.03em] leading-[1.08]">
+          Números que respaldan <em class="font-serif font-normal text-brand-gold italic">cada decisión</em>
+        </h2>
+      </div>
+
+      <!-- Body text -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-8">Texto de Cuerpo</h3>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-20">
+        <div class="p-6 bg-white rounded-xl border border-brand-navy/[0.06]">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-4">Sobre claro</span>
+          <p class="text-brand-muted leading-relaxed">
+            Más de una década transformando la ganadería colombiana con resultados verificables.
+          </p>
+          <span class="text-[11px] font-mono text-brand-muted/60 block mt-3">text-brand-muted</span>
+        </div>
+        <div class="p-6 bg-brand-navy rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-4">Sobre oscuro (primario)</span>
+          <p class="text-brand-sand/80 leading-relaxed">
+            Biotecnología reproductiva al servicio del productor colombiano.
+          </p>
+          <span class="text-[11px] font-mono text-brand-sand/40 block mt-3">text-brand-sand/80</span>
+        </div>
+        <div class="p-6 bg-brand-navy rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-4">Sobre oscuro (tenue)</span>
+          <p class="text-brand-sand/50 leading-relaxed">
+            Servicio integral altamente cualificado y especializado.
+          </p>
+          <span class="text-[11px] font-mono text-brand-sand/40 block mt-3">text-brand-sand/50</span>
+        </div>
+      </div>
+
+      <!-- Eyebrow pattern -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-8">Etiqueta Eyebrow</h3>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="p-8 bg-white rounded-xl border border-brand-navy/[0.06]">
+          <div class="flex items-center gap-3">
+            <div class="w-6 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+            <span class="text-brand-earth text-[11px] font-semibold tracking-[0.2em] uppercase">Etiqueta de sección</span>
+          </div>
+          <p class="text-[11px] font-mono text-brand-muted/60 mt-4">Línea dorada + text-[11px] font-semibold tracking-[0.2em] uppercase text-brand-earth</p>
+        </div>
+        <div class="p-8 bg-brand-navy rounded-xl">
+          <div class="flex items-center gap-3">
+            <div class="w-6 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+            <span class="text-brand-earth text-[11px] font-semibold tracking-[0.2em] uppercase">Sobre fondo oscuro</span>
+          </div>
+          <p class="text-[11px] font-mono text-brand-sand/40 mt-4">Mismo patrón, funciona en ambos fondos</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ════════════════════════════════════════════════════════
+       4. BUTTONS
+       ════════════════════════════════════════════════════════ -->
+  <section class="py-28 lg:py-36 bg-white">
+    <div class="max-w-page mx-auto px-6 lg:px-16">
+
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-6 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+        <span class="text-brand-earth text-[11px] font-semibold tracking-[0.2em] uppercase">03</span>
+      </div>
+      <h2 class="text-4xl lg:text-5xl font-bold text-brand-navy tracking-[-0.03em] leading-[1.08] mb-4">
+        Botones
+      </h2>
+      <p class="text-brand-muted leading-relaxed max-w-[55ch] mb-16">
+        Cuatro variantes con forma pill (<code class="text-sm bg-brand-light px-1.5 py-0.5 rounded">rounded-full</code>), transición suave y microinteracción de escala al hacer clic.
+      </p>
+
+      <!-- On light background -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-6">Sobre fondo claro</h3>
+      <div class="p-10 bg-brand-light rounded-xl mb-10">
+        <div class="flex flex-wrap items-center gap-4">
+          <Button label="Gold (CTA)" variant="gold" />
+          <Button label="Primary" variant="primary" />
+          <Button label="Outline" variant="outline" />
+        </div>
+        <div class="flex flex-wrap gap-6 mt-6">
+          <span class="text-[11px] font-mono text-brand-muted">variant="gold"</span>
+          <span class="text-[11px] font-mono text-brand-muted">variant="primary"</span>
+          <span class="text-[11px] font-mono text-brand-muted">variant="outline"</span>
+        </div>
+      </div>
+
+      <!-- On dark background -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-6">Sobre fondo oscuro</h3>
+      <div class="p-10 bg-brand-navy rounded-xl">
+        <div class="flex flex-wrap items-center gap-4">
+          <Button label="Gold (CTA)" variant="gold" />
+          <Button label="Primary" variant="primary" />
+          <Button label="Secondary" variant="secondary" />
+        </div>
+        <div class="flex flex-wrap gap-6 mt-6">
+          <span class="text-[11px] font-mono text-brand-sand/40">variant="gold"</span>
+          <span class="text-[11px] font-mono text-brand-sand/40">variant="primary"</span>
+          <span class="text-[11px] font-mono text-brand-sand/40">variant="secondary"</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ════════════════════════════════════════════════════════
+       5. COMPONENTS
+       ════════════════════════════════════════════════════════ -->
+  <section class="py-28 lg:py-36 bg-brand-light">
+    <div class="max-w-page mx-auto px-6 lg:px-16">
+
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-6 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+        <span class="text-brand-earth text-[11px] font-semibold tracking-[0.2em] uppercase">04</span>
+      </div>
+      <h2 class="text-4xl lg:text-5xl font-bold text-brand-navy tracking-[-0.03em] leading-[1.08] mb-4">
+        Componentes
+      </h2>
+      <p class="text-brand-muted leading-relaxed max-w-[55ch] mb-16">
+        Piezas reutilizables que conforman las secciones del sitio.
+      </p>
+
+      <!-- ServiceCard -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-6">ServiceCard</h3>
+      <p class="text-brand-muted text-sm leading-relaxed max-w-[55ch] mb-8">
+        Tarjeta premium con imagen superior y contenido inferior. Hover: elevación, zoom de imagen, transiciones suaves.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-16">
+        {sampleServices.map((s, i) => (
+          <ServiceCard title={s.title} summary={s.summary} href={s.href} image={s.image} imageAlt={s.imageAlt} index={i} />
+        ))}
+      </div>
+      <p class="text-[11px] font-mono text-brand-muted/60 mb-20">
+        &lt;ServiceCard title="..." summary="..." href="..." image=&#123;img&#125; imageAlt="..." index=&#123;0&#125; /&gt;
+      </p>
+
+      <!-- BlogCard -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-6">BlogCard</h3>
+      <p class="text-brand-muted text-sm leading-relaxed max-w-[55ch] mb-8">
+        Tarjeta de artículo con fecha formateada, ordinal grande en ghost text, tags minimalistas y microinteracciones en hover.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-16">
+        {sampleBlogPosts.map((p, i) => (
+          <BlogCard
+            title={p.title}
+            description={p.description}
+            href={p.href}
+            pubDate={p.pubDate}
+            tags={p.tags}
+            index={i}
+            coverImage={p.coverImage}
+            coverImageAlt={p.coverImageAlt}
+          />
+        ))}
+      </div>
+      <p class="text-[11px] font-mono text-brand-muted/60 mb-20">
+        &lt;BlogCard title="..." description="..." href="..." pubDate=&#123;date&#125; tags=&#123;['Tag 1', 'Tag 2']&#125; coverImage=&#123;img&#125; index=&#123;0&#125; /&gt;
+      </p>
+
+      <!-- Stat cells -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-6">Stat Cells</h3>
+      <div class="bg-brand-navy rounded-xl overflow-hidden mb-16">
+        <div class="grid grid-cols-2 lg:grid-cols-4">
+          <div class="sg-stat-cell py-10 lg:py-14 px-6 lg:px-8">
+            <div class="sg-stat-number">
+              13<sup class="text-brand-gold text-[0.4em] font-light ml-0.5 align-super">+</sup>
+            </div>
+            <div class="sg-stat-label">
+              Años de<br />experiencia
+            </div>
+          </div>
+          <div class="sg-stat-cell py-10 lg:py-14 px-6 lg:px-8 border-l-[0.5px] border-white/[0.06]">
+            <div class="sg-stat-number">
+              <span class="text-white/50">40</span>{' '}60<sup class="text-brand-gold text-[0.4em] font-light ml-0.5 align-super">%</sup>
+            </div>
+            <div class="sg-stat-label">
+              Tasa de<br />preñez
+            </div>
+          </div>
+          <div class="sg-stat-cell py-10 lg:py-14 px-6 lg:px-8 border-l-[0.5px] border-white/[0.06]">
+            <div class="sg-stat-number">
+              <span class="text-brand-gold font-light">+</span>25<sup class="text-brand-gold text-[0.4em] font-light ml-0.5 align-super">%</sup>
+            </div>
+            <div class="sg-stat-label">
+              Margen de<br />ganancia
+            </div>
+          </div>
+          <div class="sg-stat-cell py-10 lg:py-14 px-6 lg:px-8 border-l-[0.5px] border-white/[0.06]">
+            <div class="sg-stat-number">
+              3<span class="text-brand-gold font-light"> países</span>
+            </div>
+            <div class="sg-stat-label">
+              Presencia<br />internacional
+            </div>
+          </div>
+        </div>
+        <p class="text-[11px] font-mono text-brand-sand/30 px-6 lg:px-8 pb-6 pt-2 border-t-[0.5px] border-white/[0.06]">
+          Patrón: text-5xl font-bold tracking-tighter + text-[11px] uppercase tracking-[0.15em]
+        </p>
+      </div>
+
+      <!-- Marquee -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-6">Marquee</h3>
+      <div class="rounded-xl overflow-hidden mb-4">
+        <Marquee content={marqueeItems} duration={20} />
+      </div>
+      <p class="text-[11px] font-mono text-brand-muted/60 mb-20">
+        &lt;Marquee content=&#123;[...]&#125; duration=&#123;20&#125; /&gt; — Se pausa al hacer hover
+      </p>
+
+      <!-- TestimonialCard -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-6">TestimonialCard</h3>
+      <p class="text-brand-muted text-sm leading-relaxed max-w-[60ch] mb-8">
+        Tarjeta oscura (bg-brand-navy) con cita en serif itálica. Hover: elevación con sombra dorada, shimmer superior, ghost ordinal animado. Accesorios: <code class="bg-brand-navy/[0.06] text-brand-navy px-1.5 py-0.5 rounded text-xs">author</code>, <code class="bg-brand-navy/[0.06] text-brand-navy px-1.5 py-0.5 rounded text-xs">location</code>, <code class="bg-brand-navy/[0.06] text-brand-navy px-1.5 py-0.5 rounded text-xs">rating</code>, <code class="bg-brand-navy/[0.06] text-brand-navy px-1.5 py-0.5 rounded text-xs">index</code>.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6" >
+        {sampleTestimonials.map((t, i) => (
+          <TestimonialCard author={t.author} body={t.body} location={t.location} rating={t.rating} index={i} />
+        ))}
+      </div>
+      <div class="space-y-2 mb-20">
+        <p class="text-[11px] font-mono text-brand-muted/60">Ghost ordinal: font-serif text-[10rem] text-brand-gold/[0.045] → group-hover:text-brand-gold/[0.09]</p>
+        <p class="text-[11px] font-mono text-brand-muted/60">Top shimmer: opacity-0 → group-hover:opacity-100 (h-px via-brand-gold/60)</p>
+        <p class="text-[11px] font-mono text-brand-muted/60">Monogram: border-brand-gold/30 → group-hover:border-brand-gold/70 + glow shadow</p>
+        <p class="text-[11px] font-mono text-brand-muted/60">Hover lift: translateY(-8px) + box-shadow brand-navy + brand-gold ring</p>
+      </div>
+
+      <!-- CTA Banner -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-6">CTA Banner</h3>
+      <p class="text-brand-muted text-sm leading-relaxed max-w-[60ch] mb-8">
+        Franja oscura con texto serif grande a la izquierda y botón a la derecha. Decorada con glow radial, ghost numeral y shimmer superior.
+      </p>
+      <div class="relative rounded-2xl bg-brand-navy overflow-hidden">
+        <div class="absolute top-1/2 right-0 -translate-y-1/2 translate-x-1/3 w-[480px] h-[280px] bg-brand-gold/[0.08] rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute -bottom-8 right-10 font-serif font-bold leading-none select-none pointer-events-none text-[14rem] text-brand-gold/[0.04]" aria-hidden="true">+</div>
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-gold/60 to-transparent" aria-hidden="true"></div>
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 sm:gap-10 px-8 py-10 lg:px-12 lg:py-11">
+          <div>
+            <p class="text-brand-earth text-[11px] font-semibold tracking-[0.2em] uppercase mb-3">¿Listo para dar el siguiente paso?</p>
+            <p class="text-white text-2xl sm:text-3xl font-serif italic leading-snug">
+              Su finca podría ser nuestra próxima <em class="not-italic text-brand-gold">historia de éxito</em>
+            </p>
+          </div>
+          <div class="shrink-0">
+            <Button label="Comience su transformación" variant="gold" href="#" />
+          </div>
+        </div>
+      </div>
+      <p class="text-[11px] font-mono text-brand-muted/60 mt-4">Patrón: bg-brand-navy + radial-glow right + ghost "+" numeral + h-px shimmer top</p>
+
+      <!-- Carousel (AboutSection) -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mt-20 mb-6">Carousel (AboutSection)</h3>
+      <p class="text-brand-muted text-sm leading-relaxed max-w-[60ch] mb-8">
+        Galería inmersiva con tira de controles superpuesta (dark glass), barra de progreso dorada animada, etiqueta minimalista y flechas de vidrio. Sin barra de controles fuera de la imagen.
+      </p>
+
+      <!-- Dark glass control strip -->
+      <div class="mb-10">
+        <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-4">Control Strip — Dark Glass</span>
+        <div class="rounded-xl overflow-hidden border border-brand-gold/20 max-w-xl">
+          <!-- Fake image placeholder -->
+          <div class="h-36 bg-gradient-to-br from-brand-navy via-brand-primary to-brand-dark relative">
+            <div class="absolute left-6 bottom-[52px]">
+              <p class="text-[9px] tracking-[0.3em] uppercase text-brand-earth font-semibold mb-1.5">Biotecnología aplicada</p>
+              <p class="text-white/90 text-sm font-semibold tracking-wide drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">Transferencia embrionaria</p>
+            </div>
+          </div>
+          <!-- Progress line + controls row -->
+          <div>
+            <div class="h-[1.5px] w-full bg-white/[0.07] relative overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-brand-gold/60 to-brand-gold" style="width: 55%"></div>
+            </div>
+            <div class="flex items-center justify-between gap-4 px-5 py-3 bg-brand-navy/55 backdrop-blur-md">
+              <span class="text-[10.5px] font-mono text-white/35 tracking-[0.16em] tabular-nums select-none">03 / 06</span>
+              <div class="flex items-center gap-1.5">
+                {[0,1,2,3,4,5].map((i) => (
+                  <div
+                    class="h-[1.5px] rounded-full"
+                    style={`width: ${i === 2 ? '26px' : '18px'}; background: ${i === 2 ? '#DFC88B' : 'rgba(255,255,255,0.18)'}`}
+                  ></div>
+                ))}
+              </div>
+              <div class="flex items-center gap-1.5">
+                {['M15 19l-7-7 7-7', 'M9 5l7 7-7 7'].map((d) => (
+                  <div class="flex items-center justify-center w-[30px] h-[30px] rounded-full bg-white/[0.06] border border-white/10 text-white/45">
+                    <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                      <path stroke-linecap="round" stroke-linejoin="round" d={d} />
+                    </svg>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-4 space-y-1">
+          <p class="text-[11px] font-mono text-brand-muted/60">Progress line: h-[1.5px] bg-gradient-to-r from-brand-gold/60 to-brand-gold — JS transition width 0%→100% over 5000ms linear</p>
+          <p class="text-[11px] font-mono text-brand-muted/60">Controls row: bg-brand-navy/55 backdrop-blur-md — no border-top</p>
+          <p class="text-[11px] font-mono text-brand-muted/60">Dots: w-[18px] h-[1.5px] bg-white/18 → active: w-[26px] bg-brand-gold — transition 0.4s spring</p>
+          <p class="text-[11px] font-mono text-brand-muted/60">Counter: font-mono text-white/35 tracking-[0.16em] tabular-nums</p>
+        </div>
+      </div>
+
+      <!-- Arrow button states -->
+      <div class="mb-10">
+        <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-4">Arrow Buttons — Dark Glass</span>
+        <div class="flex items-center gap-4 p-6 bg-brand-navy rounded-xl">
+          <!-- Rest state -->
+          <div class="flex flex-col items-center gap-2">
+            <div class="flex items-center justify-center w-[30px] h-[30px] rounded-full bg-white/[0.06] border border-white/10 text-white/45">
+              <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+            <span class="text-[10px] font-mono text-brand-sand/30">rest</span>
+          </div>
+          <!-- Hover state -->
+          <div class="flex flex-col items-center gap-2">
+            <div class="flex items-center justify-center w-[30px] h-[30px] rounded-full border text-[#DFC88B] scale-[1.08]" style="background: rgba(223,200,139,0.12); border-color: rgba(223,200,139,0.45);">
+              <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+            <span class="text-[10px] font-mono text-brand-sand/30">hover</span>
+          </div>
+        </div>
+        <div class="mt-3 space-y-1">
+          <p class="text-[11px] font-mono text-brand-muted/60">Rest: w/h 30px · bg-white/[0.06] · border-white/10 · color white/45</p>
+          <p class="text-[11px] font-mono text-brand-muted/60">Hover: bg-brand-gold/12 · border-brand-gold/45 · color #DFC88B · scale(1.08)</p>
+        </div>
+      </div>
+
+      <!-- Slide label -->
+      <div>
+        <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-4">Slide Label — Glass Pill</span>
+        <div class="relative h-32 bg-gradient-to-br from-brand-navy via-brand-primary to-brand-dark rounded-xl overflow-hidden">
+          <div class="absolute left-5 bottom-5 px-4 py-3 rounded-xl bg-brand-navy/70 backdrop-blur-md border border-white/[0.14]">
+            <p class="text-[9px] tracking-[0.3em] uppercase text-brand-earth font-semibold mb-1.5">Precisión y control</p>
+            <p class="text-white/90 text-sm font-semibold tracking-wide">Soporte de laboratorio</p>
+          </div>
+        </div>
+        <p class="text-[11px] font-mono text-brand-muted/60 mt-3">
+          Glass pill: px-4 py-3 rounded-xl bg-brand-navy/70 backdrop-blur-md border border-white/[0.14] — Contexto: text-[9px] tracking-[0.3em] uppercase text-brand-earth — Label: text-sm font-semibold text-white/90 — posición: absolute left-5 bottom-[60px]
+        </p>
+      </div>
+
+      <!-- Contact Channel Cards -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mt-20 mb-6">Contact Channel Cards</h3>
+      <p class="text-brand-muted text-sm leading-relaxed max-w-[60ch] mb-8">
+        Dos variantes sobre <code class="bg-brand-navy/[0.06] text-brand-navy px-1.5 py-0.5 rounded text-xs">bg-brand-navy</code>: tarjeta primaria con degradado dorado (CTA principal) y tarjeta fantasma oscura para canales secundarios. Hover: refuerzo de bordes, escala del icono y flecha animada.
+      </p>
+      <div class="bg-brand-navy rounded-xl p-8 space-y-3 max-w-md mb-4">
+
+        <!-- WhatsApp — gold CTA card -->
+        <div class="relative flex items-center gap-4 px-5 py-4 rounded-xl overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-r from-brand-gold/20 via-brand-gold/10 to-brand-gold/5 border border-brand-gold/30 rounded-xl" aria-hidden="true"></div>
+          <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-brand-gold/50 to-transparent" aria-hidden="true"></div>
+          <div class="relative shrink-0 w-10 h-10 rounded-full bg-brand-gold flex items-center justify-center shadow-[0_0_24px_-4px_rgba(223,200,139,0.6)]">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="text-brand-navy" aria-hidden="true">
+              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.114 1.523 5.843L.057 23.786a.5.5 0 00.614.644l5.978-1.468A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm5.472 16.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            </svg>
+          </div>
+          <div class="relative flex-1 min-w-0">
+            <p class="text-white font-semibold text-sm leading-tight">WhatsApp</p>
+            <p class="text-brand-gold/80 text-xs mt-0.5 font-mono tracking-wide">312 289 61 14</p>
+          </div>
+          <svg class="relative w-4 h-4 text-brand-gold/50 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </div>
+
+        <!-- Instagram — ghost dark card -->
+        <div class="flex items-center gap-4 px-5 py-4 rounded-xl bg-white/[0.03] border border-white/[0.08]">
+          <div class="shrink-0 w-10 h-10 rounded-full bg-white/[0.08] border border-white/[0.12] flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="text-brand-sand" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-white font-semibold text-sm leading-tight">Instagram</p>
+            <p class="text-brand-sand/50 text-xs mt-0.5 tracking-wide">@Vetresa_bovinos</p>
+          </div>
+          <svg class="w-4 h-4 text-white/25 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="space-y-2 mb-20">
+        <p class="text-[11px] font-mono text-brand-muted/60">Gold CTA: bg-gradient-to-r from-brand-gold/20 via-brand-gold/10 to-brand-gold/5 + border-brand-gold/30 + shimmer h-px via-brand-gold/50</p>
+        <p class="text-[11px] font-mono text-brand-muted/60">Ghost dark: bg-white/[0.03] border-white/[0.08] — hover: bg-white/[0.07] border-white/[0.16]</p>
+        <p class="text-[11px] font-mono text-brand-muted/60">Icono activo: rounded-full bg-brand-gold shadow-[0_0_24px_-4px_rgba(223,200,139,0.6)] — hover: shadow más intenso</p>
+        <p class="text-[11px] font-mono text-brand-muted/60">Icono ghost: rounded-full bg-white/[0.08] border-white/[0.12] — hover: bg-brand-sand border-transparent color text-brand-navy</p>
+        <p class="text-[11px] font-mono text-brand-muted/60">Flecha: text-brand-gold/50 → text-brand-gold + translate-x-0.5 en hover (ambos tipos)</p>
+      </div>
+
+      <!-- Blog Scroll Carousel -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-6">Blog Scroll Carousel (LatestArticlesSection)</h3>
+      <p class="text-brand-muted text-sm leading-relaxed max-w-[60ch] mb-8">
+        Carrusel horizontal con snap en móvil (<code class="bg-brand-navy/[0.06] text-brand-navy px-1.5 py-0.5 rounded text-xs">overflow-x-auto snap-x snap-mandatory scrollbar-none</code>), pista de deslizamiento y puntos de progreso. En desktop: grilla normal de 4 columnas.
+      </p>
+
+      <div class="mb-8">
+        <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-4">Swipe Hint Indicator</span>
+        <div class="flex items-center gap-2 py-2 px-4 bg-brand-light rounded-lg w-fit">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-muted shrink-0">
+            <path d="M5 9l-3 3 3 3"/>
+            <path d="M19 9l3 3-3 3"/>
+            <path d="M2 12h20"/>
+          </svg>
+          <span class="text-[11px] font-semibold tracking-[0.14em] uppercase text-brand-muted">Desliza</span>
+          <span class="text-brand-gold text-sm font-bold">→</span>
+        </div>
+        <p class="text-[11px] font-mono text-brand-muted/60 mt-3">Icono bidireccional (←→) + texto uppercase + flecha dorada · Animación: swipe-bounce 1.4s ease-in-out infinite (translateX 0→5px, opacity 1→0.6) · Solo móvil: md:hidden</p>
+      </div>
+
+      <div class="mb-4">
+        <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-4">Scroll Dot Indicators</span>
+        <div class="flex items-center gap-2 py-3 px-4 bg-brand-light rounded-lg w-fit">
+          <div class="h-[6px] w-[22px] rounded-full" style="background: #DFC88B;"></div>
+          <div class="h-[6px] w-[6px] rounded-full" style="background: rgba(29,34,93,0.18);"></div>
+          <div class="h-[6px] w-[6px] rounded-full" style="background: rgba(29,34,93,0.18);"></div>
+          <div class="h-[6px] w-[6px] rounded-full" style="background: rgba(29,34,93,0.18);"></div>
+        </div>
+        <div class="mt-3 space-y-1 mb-20">
+          <p class="text-[11px] font-mono text-brand-muted/60">Inactivo: h-[6px] w-[6px] rounded-full bg-brand-navy/18</p>
+          <p class="text-[11px] font-mono text-brand-muted/60">Activo: w-[22px] bg-brand-gold — transition: width 0.35s cubic-bezier(0.16,1,0.3,1) + background 0.35s ease</p>
+          <p class="text-[11px] font-mono text-brand-muted/60">Actualización: JS IntersectionObserver sobre scrollEl — activado por evento scroll pasivo</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ════════════════════════════════════════════════════════
+       6. DECORATIVE ELEMENTS
+       ════════════════════════════════════════════════════════ -->
+  <section class="py-28 lg:py-36 bg-white">
+    <div class="max-w-page mx-auto px-6 lg:px-16">
+
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-6 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+        <span class="text-brand-earth text-[11px] font-semibold tracking-[0.2em] uppercase">05</span>
+      </div>
+      <h2 class="text-4xl lg:text-5xl font-bold text-brand-navy tracking-[-0.03em] leading-[1.08] mb-4">
+        Elementos decorativos
+      </h2>
+      <p class="text-brand-muted leading-relaxed max-w-[55ch] mb-16">
+        Utilidades CSS globales y patrones decorativos que aportan la estética premium del sitio.
+      </p>
+
+      <div class="space-y-12">
+
+        <!-- Gold line -->
+        <div class="p-8 bg-brand-light rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-5">.gold-line</span>
+          <div class="gold-line max-w-[200px] mb-4"></div>
+          <div class="gold-line max-w-[400px] mb-4"></div>
+          <div class="gold-line"></div>
+          <p class="text-[11px] font-mono text-brand-muted/60 mt-4">
+            Gradiente dorado: from-brand-gold/80 via-brand-gold/40 to-transparent
+          </p>
+        </div>
+
+        <!-- Section divider -->
+        <div class="p-8 bg-brand-light rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-5">.section-divider</span>
+          <div class="section-divider mb-4"></div>
+          <p class="text-[11px] font-mono text-brand-muted/60 mt-4">
+            Gradiente simétrico: from-transparent via-brand-gold/20 to-transparent
+          </p>
+        </div>
+
+        <!-- Gold corner accent -->
+        <div class="p-8 bg-brand-light rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-5">Gold Corner Accent</span>
+          <div class="relative w-48 h-48 bg-brand-navy rounded-xl overflow-hidden">
+            <div class="absolute top-0 left-0 w-16 h-16">
+              <div class="absolute top-0 left-0 w-full h-px bg-brand-gold/30"></div>
+              <div class="absolute top-0 left-0 h-full w-px bg-brand-gold/30"></div>
+            </div>
+            <div class="absolute bottom-4 left-4 text-[11px] font-mono text-brand-sand/40">Corner accent</div>
+          </div>
+          <p class="text-[11px] font-mono text-brand-muted/60 mt-4">
+            Líneas de 1px con brand-gold/30 en la esquina superior izquierda
+          </p>
+        </div>
+
+        <!-- Numbered list pattern -->
+        <div class="p-8 bg-brand-light rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-5">Lista Numerada (rectangular)</span>
+          <ul class="space-y-0 bg-white rounded-lg p-6 max-w-lg">
+            {['Primer elemento de ejemplo', 'Segundo elemento de ejemplo', 'Tercer elemento de ejemplo'].map((text, i) => (
+              <li class="group flex items-start gap-5 py-4 border-b border-brand-navy/[0.06] last:border-0 transition-colors hover:bg-brand-navy/[0.02]">
+                <span class="text-[11px] font-mono text-brand-gold shrink-0 w-7 pt-0.5 tracking-wide">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span class="text-brand-muted group-hover:text-brand-navy transition-colors duration-200 text-[15px]">
+                  {text}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p class="text-[11px] font-mono text-brand-muted/60 mt-4">
+            Patrón ChallengesSection: font-mono text-brand-gold + numeración con padStart(2, '0')
+          </p>
+        </div>
+
+        <!-- Grid line background -->
+        <div class="p-8 bg-brand-light rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-5">Grid Line Background</span>
+          <div class="relative h-40 rounded-xl overflow-hidden bg-white">
+            <div
+              class="absolute inset-0 opacity-[0.06]"
+              style="background-image: linear-gradient(var(--color-gold) 1px, transparent 1px), linear-gradient(90deg, var(--color-gold) 1px, transparent 1px); background-size: 64px 64px;"
+              aria-hidden="true"
+            ></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="text-[11px] font-mono text-brand-muted/60">Contenido sobre la trama</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-mono text-brand-muted/60 mt-4">
+            linear-gradient gold 1px + cross — background-size: 64px 64px — opacity-[0.06] — usado en TestimonialsSection
+          </p>
+        </div>
+
+        <!-- Challenge pills -->
+        <div class="p-8 bg-brand-light rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-5">Challenge Pills (rounded-full)</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl">
+            {sampleChallenges.map((text, i) => (
+              <div class="group flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white border border-brand-navy/[0.06] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-brand-gold/30 hover:shadow-[0_4px_16px_-4px_rgba(51,59,121,0.08)]">
+                <span class="text-sm font-mono text-brand-gold shrink-0 tracking-wide tabular-nums">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span class="text-brand-muted text-[15px] leading-snug group-hover:text-brand-navy transition-colors duration-200">
+                  {text}
+                </span>
+              </div>
+            ))}
+          </div>
+          <p class="text-[11px] font-mono text-brand-muted/60 mt-4">
+            rounded-full bg-white border border-brand-navy/[0.06] — hover: border-brand-gold/30 + shadow — usado en ChallengesSection
+          </p>
+        </div>
+
+        <!-- Vertical label -->
+        <div class="p-8 bg-brand-light rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-5">Etiqueta Vertical (writing-mode)</span>
+          <div class="relative w-48 h-48 bg-brand-navy rounded-xl overflow-hidden flex items-center justify-center">
+            <div class="absolute right-4 top-1/2 -translate-y-1/2 flex items-center">
+              <span class="text-white/20 text-[10px] font-semibold tracking-[0.3em] uppercase [writing-mode:vertical-lr] rotate-180">
+                Equipo
+              </span>
+            </div>
+            <span class="text-[11px] font-mono text-brand-sand/30">Imagen</span>
+          </div>
+          <p class="text-[11px] font-mono text-brand-muted/60 mt-4">
+            [writing-mode:vertical-lr] rotate-180 — text-white/20 tracking-[0.3em] uppercase — usado en AboutSection (borde derecho imagen)
+          </p>
+        </div>
+
+        <!-- Film grain note -->
+        <div class="p-8 bg-brand-light rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-5">Film Grain Overlay</span>
+          <p class="text-brand-muted text-sm leading-relaxed max-w-[60ch]">
+            Textura de grano sutil siempre activa vía <code class="text-sm bg-white px-1.5 py-0.5 rounded">body::after</code> con opacidad de 0.022. Usa un filtro SVG de ruido fractal (feTurbulence) fijado sobre toda la ventana con <code class="text-sm bg-white px-1.5 py-0.5 rounded">position: fixed</code> y <code class="text-sm bg-white px-1.5 py-0.5 rounded">z-index: 9999</code>, sin capturar eventos del puntero.
+          </p>
+        </div>
+
+        <!-- Selection color -->
+        <div class="p-8 bg-brand-light rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-5">::selection</span>
+          <p class="text-brand-navy text-lg leading-relaxed max-w-[60ch]">
+            Selecciona este texto para ver el color de selección dorado personalizado que usa <code class="text-sm bg-white px-1.5 py-0.5 rounded">rgba(223, 200, 139, 0.25)</code>.
+          </p>
+        </div>
+
+        <!-- International Presence Box -->
+        <div class="p-8 bg-brand-navy rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-5">Information Box (Glass Outline)</span>
+          <div class="border border-white/[0.08] bg-white/[0.03] p-6 max-w-xl">
+            <span class="text-white/40 text-[10px] font-semibold tracking-[0.25em] uppercase block mb-4">
+              Presencia Internacional
+            </span>
+            <div class="flex items-center gap-6 lg:gap-8">
+              {['Argentina', 'Brasil', 'Paraguay'].map((country) => (
+                <span class="text-white/80 text-sm lg:text-base tracking-wide font-medium">
+                  {country}
+                </span>
+              ))}
+            </div>
+          </div>
+          <p class="text-[11px] font-mono text-brand-sand/40 mt-4">
+            border border-white/[0.08] bg-white/[0.03] — Usado en ResultsSection
+          </p>
+        </div>
+
+        <!-- Dark Gradient Overlay -->
+        <div class="p-8 bg-brand-light rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-5">Dark Gradient Overlay</span>
+          <div class="relative w-full max-w-xl h-40 bg-brand-navy rounded-xl overflow-hidden">
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542314831-c6a4d14eff50?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-40 mix-blend-luminosity"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-brand-navy/70 via-brand-navy/50 to-brand-navy/80"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="text-white text-sm font-semibold tracking-wide">Contenido sobre fondo fotográfico oscuro</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-mono text-brand-muted/60 mt-4">
+            bg-gradient-to-b from-brand-navy/70 via-brand-navy/50 to-brand-navy/80 — Usado en ResultsSection
+          </p>
+        </div>
+
+        <!-- Dot Matrix Background -->
+        <div class="p-8 bg-brand-light rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-5">Dot Matrix Background</span>
+          <div class="relative h-40 rounded-xl overflow-hidden bg-white">
+            <div
+              class="absolute inset-0"
+              style="background-image: radial-gradient(circle, rgba(51,59,121,0.045) 1px, transparent 1px); background-size: 28px 28px;"
+              aria-hidden="true"
+            ></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="text-[11px] font-mono text-brand-muted/60">Trama de puntos sobre brand-light</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-mono text-brand-muted/60 mt-4">
+            radial-gradient(circle, rgba(51,59,121,0.045) 1px, transparent 1px) — background-size: 28px 28px — Usado en LatestArticlesSection
+          </p>
+        </div>
+
+        <!-- Gold Grid Overlay (ContactSection) -->
+        <div class="p-8 bg-brand-navy rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-5">Gold Grid Overlay (sobre oscuro)</span>
+          <div class="relative h-40 rounded-xl overflow-hidden bg-brand-navy border border-white/[0.06]">
+            <div
+              class="absolute inset-0 opacity-[0.04]"
+              style="background-image: linear-gradient(var(--color-gold) 1px, transparent 1px), linear-gradient(90deg, var(--color-gold) 1px, transparent 1px); background-size: 64px 64px;"
+              aria-hidden="true"
+            ></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="text-[11px] font-mono text-brand-sand/40">Trama sobre bg-brand-navy (opacity-[0.04])</span>
+            </div>
+          </div>
+          <p class="text-[11px] font-mono text-brand-sand/40 mt-4">
+            Misma trama gold que TestimonialsSection pero con opacity-[0.04] en vez de opacity-[0.06] — Usado en ContactSection
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ════════════════════════════════════════════════════════
+       7. SPACING & LAYOUT
+       ════════════════════════════════════════════════════════ -->
+  <section class="py-28 lg:py-36 bg-brand-light">
+    <div class="max-w-page mx-auto px-6 lg:px-16">
+
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-6 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+        <span class="text-brand-earth text-[11px] font-semibold tracking-[0.2em] uppercase">06</span>
+      </div>
+      <h2 class="text-4xl lg:text-5xl font-bold text-brand-navy tracking-[-0.03em] leading-[1.08] mb-4">
+        Espaciado y Layout
+      </h2>
+      <p class="text-brand-muted leading-relaxed max-w-[55ch] mb-16">
+        Constantes de layout y patrones de espaciado que mantienen la coherencia visual del sitio.
+      </p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+
+        <div class="p-6 bg-white rounded-xl border border-brand-navy/[0.06]">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-4">Ancho máximo</span>
+          <div class="text-2xl font-bold text-brand-navy mb-2">1400px</div>
+          <span class="text-[11px] font-mono text-brand-muted">max-w-page (custom token)</span>
+          <p class="text-brand-muted text-sm mt-3 leading-relaxed">Contenedor principal de todas las secciones.</p>
+        </div>
+
+        <div class="p-6 bg-white rounded-xl border border-brand-navy/[0.06]">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-4">Padding horizontal</span>
+          <div class="text-2xl font-bold text-brand-navy mb-2">24px → 64px</div>
+          <span class="text-[11px] font-mono text-brand-muted">px-6 lg:px-16</span>
+          <p class="text-brand-muted text-sm mt-3 leading-relaxed">Responsive: 24px en móvil, 64px en desktop.</p>
+        </div>
+
+      </div>
+
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-6">Patrones de Sección</h3>
+      <div class="space-y-4">
+        {[
+          { label: 'Sección estándar', value: 'py-28 lg:py-40', desc: '112px → 160px vertical' },
+          { label: 'Sección expandida', value: 'py-28 lg:py-44', desc: '112px → 176px vertical' },
+          { label: 'Sección compacta', value: 'py-24 lg:py-36', desc: '96px → 144px vertical' },
+          { label: 'Separación entre heading y contenido', value: 'mb-16 lg:mb-24', desc: '64px → 96px' },
+        ].map((item) => (
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 p-4 bg-white rounded-lg border border-brand-navy/[0.06]">
+            <span class="text-sm font-semibold text-brand-navy sm:w-64 shrink-0">{item.label}</span>
+            <code class="text-xs font-mono text-brand-muted bg-brand-light px-2 py-1 rounded">{item.value}</code>
+            <span class="text-xs text-brand-muted/70">{item.desc}</span>
+          </div>
+        ))}
+      </div>
+
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mt-12 mb-6">Patrones de Grid</h3>
+      <div class="space-y-4">
+        {[
+          { label: 'Dos columnas (asimétrico)', value: 'grid-cols-[1fr_2.5fr]', use: 'PurposeSection' },
+          { label: 'Dos columnas (split imagen)', value: 'grid-cols-[1.1fr_1.8fr]', use: 'AboutSection' },
+          { label: 'Dos columnas (iguales)', value: 'grid-cols-[1fr_1fr]', use: 'ChallengesSection' },
+          { label: 'Cuatro columnas (stats)', value: 'grid-cols-2 lg:grid-cols-4', use: 'ResultsSection' },
+          { label: 'Tres columnas (service cards)', value: 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3', use: 'ServicesSection' },
+          { label: 'Tres columnas (testimonials)', value: 'grid-cols-1 md:grid-cols-3', use: 'TestimonialsSection' },
+        ].map((item) => (
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 p-4 bg-white rounded-lg border border-brand-navy/[0.06]">
+            <span class="text-sm font-semibold text-brand-navy sm:w-64 shrink-0">{item.label}</span>
+            <code class="text-xs font-mono text-brand-muted bg-brand-light px-2 py-1 rounded">{item.value}</code>
+            <span class="text-xs text-brand-muted/70">Usado en: {item.use}</span>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ════════════════════════════════════════════════════════
+       8. ANIMATIONS
+       ════════════════════════════════════════════════════════ -->
+  <section class="py-28 lg:py-36 bg-white">
+    <div class="max-w-page mx-auto px-6 lg:px-16">
+
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-6 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+        <span class="text-brand-earth text-[11px] font-semibold tracking-[0.2em] uppercase">07</span>
+      </div>
+      <h2 class="text-4xl lg:text-5xl font-bold text-brand-navy tracking-[-0.03em] leading-[1.08] mb-4">
+        Animaciones
+      </h2>
+      <p class="text-brand-muted leading-relaxed max-w-[55ch] mb-16">
+        Sistema de animaciones que aportan movimiento progresivo y elegante al contenido.
+      </p>
+
+      <!-- Scroll reveal docs -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-6">Scroll Reveal</h3>
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 mb-16">
+
+        <div class="p-6 bg-brand-light rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-4">Cómo funciona</span>
+          <div class="space-y-3 text-sm text-brand-muted leading-relaxed">
+            <p>1. Marcar el contenedor con <code class="bg-white px-1.5 py-0.5 rounded text-xs"></code></p>
+            <p>2. Cada hijo con <code class="bg-white px-1.5 py-0.5 rounded text-xs"></code> se animará</p>
+            <p>3. El <code class="bg-white px-1.5 py-0.5 rounded text-xs">IntersectionObserver</code> detecta la entrada (threshold: 0.1)</p>
+            <p>4. Cada hijo recibe un delay escalonado de 110ms</p>
+            <p>5. Se agrega la clase <code class="bg-white px-1.5 py-0.5 rounded text-xs">.is-revealed</code></p>
+          </div>
+        </div>
+
+        <div class="p-6 bg-brand-light rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-4">Propiedades CSS</span>
+          <div class="space-y-3 text-sm font-mono text-brand-muted">
+            <p>opacity: 0 → 1</p>
+            <p>translateY: 28px → 0</p>
+            <p>duration: 0.7s</p>
+            <p>easing: cubic-bezier(0.16, 1, 0.3, 1)</p>
+            <p>stagger: var(--reveal-delay)</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Live reveal demo -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-6">Demo en vivo — scroll para activar</h3>
+      <div class="p-10 bg-brand-light rounded-xl" >
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          {['Primer elemento', 'Segundo elemento', 'Tercer elemento'].map((text, i) => (
+            <div
+              class="p-6 bg-white rounded-xl border border-brand-navy/[0.06] text-center"
+              
+            >
+              <div class="text-3xl font-bold text-brand-navy mb-2">{String(i + 1).padStart(2, '0')}</div>
+              <p class="text-sm text-brand-muted">{text}</p>
+              <p class="text-[11px] font-mono text-brand-muted/50 mt-3">delay: {i * 110}ms</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Easing reference -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mt-16 mb-6">Curvas de Easing</h3>
+      <div class="space-y-4 mb-20">
+        {[
+          { name: 'Transiciones globales', value: 'cubic-bezier(0.16, 1, 0.3, 1)', use: 'Scroll reveal, botones, hero' },
+          { name: 'Transiciones UI', value: 'duration-200 / duration-300', use: 'Hover en links, cards, colores' },
+          { name: 'Marquee', value: 'linear infinite', use: 'Desplazamiento continuo del ticker' },
+        ].map((item) => (
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6 p-4 bg-brand-light rounded-lg">
+            <span class="text-sm font-semibold text-brand-navy sm:w-48 shrink-0">{item.name}</span>
+            <code class="text-xs font-mono text-brand-muted bg-white px-2 py-1 rounded">{item.value}</code>
+            <span class="text-xs text-brand-muted/70">{item.use}</span>
+          </div>
+        ))}
+      </div>
+
+      <!-- Hero animations -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-6">Animaciones de Hero</h3>
+      <p class="text-brand-muted text-sm leading-relaxed max-w-[60ch] mb-8">
+        El Hero usa dos keyframes distintos: uno para los elementos de texto (fade-up escalonado vía CSS variable) y otro para la imagen de fondo (zoom-out épico).
+      </p>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+        <div class="p-6 bg-brand-light rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-4">hero-el — fade-up escalonado</span>
+          <div class="space-y-2 text-sm font-mono text-brand-muted mb-4">
+            <p>opacity: 0 → 1</p>
+            <p>translateY: 24px → 0</p>
+            <p>duration: 0.8s · easing: cubic-bezier(0.16,1,0.3,1)</p>
+            <p>delay: calc(var(--d) × 150ms + 300ms)</p>
+          </div>
+          <div class="space-y-1">
+            <p class="text-[11px] font-mono text-brand-muted/60">style="--d:0" → eyebrow (delay 300ms)</p>
+            <p class="text-[11px] font-mono text-brand-muted/60">style="--d:1" → h1 (delay 450ms)</p>
+            <p class="text-[11px] font-mono text-brand-muted/60">style="--d:2" → subheading (delay 600ms)</p>
+            <p class="text-[11px] font-mono text-brand-muted/60">style="--d:3" → CTAs (delay 750ms)</p>
+            <p class="text-[11px] font-mono text-brand-muted/60">style="--d:4" → stats strip (delay 900ms)</p>
+          </div>
+        </div>
+        <div class="p-6 bg-brand-light rounded-xl">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-brand-earth block mb-4">hero-image-fade-in — zoom épico</span>
+          <div class="space-y-2 text-sm font-mono text-brand-muted mb-4">
+            <p>opacity: 0 → 1</p>
+            <p>scale: 1.04 → 1</p>
+            <p>duration: 2.8s · easing: cubic-bezier(0.16,1,0.3,1)</p>
+            <p>fill-mode: forwards</p>
+          </div>
+          <p class="text-brand-muted text-sm leading-relaxed">Entrada lenta y épica de la imagen de fondo. La escala sutil crea sensación de profundidad y movimiento cinematográfico.</p>
+        </div>
+      </div>
+
+      <!-- Hero Stats Strip -->
+      <h3 class="text-xs font-semibold tracking-[0.15em] uppercase text-brand-earth mb-6">Hero Stats Strip</h3>
+      <p class="text-brand-muted text-sm leading-relaxed max-w-[60ch] mb-8">
+        Franja de métricas horizontales debajo de los CTAs del hero. Números en <code class="bg-brand-light px-1.5 py-0.5 rounded text-xs">text-slate-300</code> y símbolos/separadores en <code class="bg-brand-light px-1.5 py-0.5 rounded text-xs">text-brand-gold font-light</code>.
+      </p>
+      <div class="p-8 bg-brand-navy rounded-xl mb-4">
+        <div class="pt-8 border-t-[0.5px] border-white/[0.06]">
+          <div class="flex flex-wrap items-start gap-8 sm:gap-12 lg:gap-16">
+            <div>
+              <div class="text-2xl sm:text-3xl font-bold tracking-tight">
+                <span class="text-slate-300">40</span><span class="text-brand-gold font-light">–</span><span class="text-slate-300">60</span><span class="text-brand-gold font-light">%</span>
+              </div>
+              <div class="text-[11px] text-brand-sand/50 mt-1.5 tracking-wide uppercase">Tasas de preñez</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-bold tracking-tight">
+                <span class="text-brand-gold font-light">+</span><span class="text-slate-300">25</span><span class="text-brand-gold font-light">%</span>
+              </div>
+              <div class="text-[11px] text-brand-sand/50 mt-1.5 tracking-wide uppercase">Margen de ganancia</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-bold tracking-tight">
+                <span class="text-slate-300">3</span><span class="text-brand-gold font-light"> países</span>
+              </div>
+              <div class="text-[11px] text-brand-sand/50 mt-1.5 tracking-wide uppercase">Proyectos internacionales</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="space-y-1">
+        <p class="text-[11px] font-mono text-brand-muted/60">Separador superior: border-t-[0.5px] border-white/[0.06] — mt-12 sm:mt-16 pt-8 sm:pt-10</p>
+        <p class="text-[11px] font-mono text-brand-muted/60">Números: text-slate-300 font-bold tracking-tight — Símbolos (%, –, +, texto): text-brand-gold font-light</p>
+        <p class="text-[11px] font-mono text-brand-muted/60">Etiqueta: text-[11px] text-brand-sand/50 uppercase tracking-wide mt-1.5</p>
+        <p class="text-[11px] font-mono text-brand-muted/60">Layout: flex flex-wrap gap-8 sm:gap-12 lg:gap-16 — columna oculta sm:hidden si el espacio es ajustado</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Bottom gold line -->
+  <div class="section-divider"></div>
+
+</Layout>
+
+<style>
+  .sg-stat-number {
+    @apply text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-white tracking-tighter leading-none;
+    font-variant-numeric: tabular-nums;
+  }
+  .sg-stat-label {
+    @apply text-white/30 text-[10px] sm:text-[11px] font-semibold tracking-[0.15em] uppercase mt-4 leading-snug;
+  }
+</style>

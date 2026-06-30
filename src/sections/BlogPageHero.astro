@@ -1,0 +1,65 @@
+---
+import { contact } from '@/data/contact';
+
+interface Props {
+  content: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    ctaLabel: string;
+  };
+}
+
+const { content } = Astro.props;
+const whatsappUrl = `https://wa.me/${contact.whatsapp}?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20sus%20servicios.`;
+---
+
+<section class="relative bg-brand-navy pt-32 pb-20 overflow-hidden">
+  <!-- Subtle gold radial glow -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-brand-gold/[0.03] rounded-full blur-3xl" aria-hidden="true"></div>
+  </div>
+
+  <div class="relative z-10 max-w-page mx-auto px-6 lg:px-16">
+    <div class="flex flex-col items-center text-center">
+      <div class="hero-el flex items-center justify-center gap-3 mb-8" style="--d:0">
+        <div class="w-6 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+        <span class="text-[11px] text-brand-gold font-semibold tracking-[0.2em] uppercase">{content.eyebrow}</span>
+        <div class="w-6 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+      </div>
+      <h1 class="hero-el text-5xl sm:text-6xl lg:text-7xl font-bold text-white tracking-[-0.04em] leading-[1.05] mb-6" style="--d:1">
+        {content.heading}
+      </h1>
+      <p class="hero-el text-white text-lg leading-relaxed max-w-[55ch] mb-10" style="--d:2">
+        {content.subheading}
+      </p>
+      <div class="hero-el" style="--d:3">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/50 focus-visible:ring-offset-2 bg-brand-gold text-brand-navy hover:bg-brand-gold/85 shadow-[0_2px_16px_-4px_rgba(223,200,139,0.4)]"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.114 1.523 5.843L.057 23.786a.5.5 0 00.614.644l5.978-1.468A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.856 0-3.604-.5-5.11-1.37l-.367-.213-3.797.933.98-3.713-.233-.379A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm5.472-7.618c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          </svg>
+          {content.ctaLabel}
+        </a>
+      </div>
+      <div class="hero-el gold-line max-w-[200px] mt-10 mx-auto" style="--d:4" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes hero-fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-el {
+    opacity: 0;
+    animation: hero-fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--d, 0) * 150ms + 300ms);
+  }
+</style>

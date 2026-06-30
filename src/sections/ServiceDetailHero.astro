@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Button from '@/components/Button.astro';
+import { contact } from '@/data/contact';
+
+interface Props {
+  title: string;
+  summary: string;
+  image: ImageMetadata;
+}
+
+const { title, summary, image } = Astro.props;
+
+const waLink = `https://wa.me/${contact.whatsapp}?text=Hola%2C%20me%20interesa%20este%20servicio%20de%20Vetresa`;
+---
+
+<section class="relative bg-brand-navy overflow-hidden pb-16 pt-32 lg:pt-32 lg:pb-24">
+  <div class="max-w-page mx-auto px-4 sm:px-6 lg:px-16">
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-20 items-center">
+      <!-- Text -->
+      <div>
+        <!-- Category eyebrow -->
+        <div class="hero-el flex items-center gap-3 mb-6" style="--d:0">
+          <span class="block w-6 h-px bg-brand-gold" aria-hidden="true"></span>
+          <span class="w-1.5 h-1.5 rotate-45 bg-brand-gold shrink-0" aria-hidden="true"></span>
+          <span class="text-brand-earth text-[11px] font-semibold tracking-[0.2em] uppercase">
+            Servicios
+          </span>
+        </div>
+
+        <h1
+          class="hero-el font-serif text-4xl sm:text-5xl lg:text-[3.25rem] text-white leading-[1.1] tracking-tight mb-6 font-bold"
+          style="--d:1"
+        >
+          {title}
+        </h1>
+
+        <p
+          class="hero-el text-brand-sand/80 text-base sm:text-lg leading-relaxed mb-10 max-w-lg"
+          style="--d:2"
+        >
+          {summary}
+        </p>
+
+        <div class="hero-el" style="--d:3">
+          <Button
+            label="Agenda tu cita"
+            variant="gold"
+            href={waLink}
+            target="_blank"
+          />
+        </div>
+      </div>
+
+      <!-- Image -->
+      <div class="relative">
+        <!-- Background slab -->
+        <div
+          class="absolute -top-4 -right-4 w-3/4 h-full rounded-3xl bg-gradient-to-br from-brand-gold/10 to-brand-navy/30 -z-10"
+          aria-hidden="true"
+        ></div>
+
+        <Image
+          src={image}
+          alt={title}
+          width={800}
+          height={450}
+          class="hero-image w-full rounded-2xl object-cover aspect-[16/9] shadow-2xl shadow-black/20 ring-1 ring-white/5"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes hero-image-fade-in {
+    from {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .hero-image {
+    animation: hero-image-fade-in 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes hero-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-el {
+    opacity: 0;
+    animation: hero-fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: calc(var(--d, 0) * 150ms + 300ms);
+  }
+</style>

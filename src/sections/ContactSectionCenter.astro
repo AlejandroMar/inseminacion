@@ -1,0 +1,111 @@
+---
+import { contact } from '@/data/contact';
+---
+
+<section class="relative py-12 lg:py-16 bg-white overflow-hidden">
+  <div class="max-w-page mx-auto px-6 lg:px-16">
+    <div class="w-full relative rounded-2xl bg-brand-navy overflow-hidden">
+      <!-- Gold grid overlay (inside card) -->
+      <div
+        class="absolute inset-0 pointer-events-none opacity-[0.04]"
+        style="background-image: linear-gradient(var(--color-gold) 1px, transparent 1px), linear-gradient(90deg, var(--color-gold) 1px, transparent 1px); background-size: 64px 64px;"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Atmospheric glows (inside card) -->
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div class="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-brand-gold/[0.05] rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-brand-gold/[0.03] rounded-full blur-3xl translate-x-1/3 translate-y-1/3"></div>
+      </div>
+
+      <div class="relative z-10 p-8 lg:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-12 lg:gap-20 items-center" >
+
+          <!-- Left: CTA copy -->
+          <div >
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-6 h-[0.5px] bg-brand-gold" aria-hidden="true"></div>
+              <span class="text-brand-earth text-[11px] font-semibold tracking-[0.2em] uppercase">Contáctanos</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl xl:text-[3.5rem] font-bold text-white tracking-[-0.03em] leading-[1.08] mb-5">
+              ¿Listo para <em class="font-serif font-normal text-brand-gold italic mr-1 lg:mr-0">transformar</em><br class="hidden md:block" /> tu ganadería?
+            </h2>
+            <p class="text-brand-sand/60 leading-relaxed max-w-[44ch] text-[15px]">
+              Servicio integral altamente cualificado y especializado para el productor colombiano.
+            </p>
+          </div>
+
+          <!-- Right: channel cards -->
+          <div class="flex flex-col gap-3 w-full lg:min-w-[300px]" >
+
+            <!-- WhatsApp — primary CTA -->
+            <a
+              href={`https://wa.me/${contact.whatsapp}?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20sus%20servicios.`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group relative flex items-center gap-4 px-5 py-4 rounded-xl overflow-hidden transition-all duration-300 active:scale-[0.98]"
+            >
+              <!-- Gold gradient background -->
+              <div class="absolute inset-0 bg-gradient-to-r from-brand-gold/20 via-brand-gold/10 to-brand-gold/5 border border-brand-gold/30 rounded-xl group-hover:from-brand-gold/30 group-hover:via-brand-gold/20 group-hover:to-brand-gold/10 group-hover:border-brand-gold/55 transition-all duration-300" aria-hidden="true"></div>
+              <!-- Subtle shimmer line at top -->
+              <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-brand-gold/50 to-transparent" aria-hidden="true"></div>
+              <div class="relative shrink-0 w-10 h-10 rounded-full bg-brand-gold flex items-center justify-center shadow-[0_0_24px_-4px_rgba(223,200,139,0.6)] group-hover:shadow-[0_0_32px_-2px_rgba(223,200,139,0.8)] transition-shadow duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="text-brand-navy" aria-hidden="true">
+                  <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.114 1.523 5.843L.057 23.786a.5.5 0 00.614.644l5.978-1.468A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.856 0-3.604-.5-5.11-1.37l-.367-.213-3.797.933.98-3.713-.233-.379A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm5.472-7.618c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                </svg>
+              </div>
+              <div class="relative flex-1 min-w-0">
+                <p class="text-white font-semibold text-sm leading-tight">WhatsApp</p>
+                <p class="text-brand-gold/80 text-xs mt-0.5 font-mono tracking-wide">{contact.whatsappDisplay}</p>
+              </div>
+              <svg class="relative w-4 h-4 text-brand-gold/50 group-hover:text-brand-gold group-hover:translate-x-0.5 transition-all duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+
+            <!-- Instagram -->
+            <a
+              href={contact.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center gap-4 px-5 py-4 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:bg-white/[0.07] hover:border-white/[0.16] transition-all duration-300 active:scale-[0.98]"
+            >
+              <div class="shrink-0 w-10 h-10 rounded-full bg-white/[0.08] border border-white/[0.12] group-hover:bg-brand-sand group-hover:border-transparent flex items-center justify-center transition-colors duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="text-brand-sand group-hover:text-brand-navy transition-colors duration-300" aria-hidden="true">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-white font-semibold text-sm leading-tight">Instagram</p>
+                <p class="text-brand-sand/50 text-xs mt-0.5 tracking-wide">{contact.instagramHandle}</p>
+              </div>
+              <svg class="w-4 h-4 text-white/25 group-hover:text-white/60 group-hover:translate-x-0.5 transition-all duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+
+            <!-- Email -->
+            <a
+              href={`mailto:${contact.email}`}
+              class="group flex items-center gap-4 px-5 py-4 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:bg-white/[0.07] hover:border-white/[0.16] transition-all duration-300 active:scale-[0.98]"
+            >
+              <div class="shrink-0 w-10 h-10 rounded-full bg-white/[0.08] border border-white/[0.12] group-hover:bg-brand-sand group-hover:border-transparent flex items-center justify-center transition-colors duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="text-brand-sand group-hover:text-brand-navy transition-colors duration-300" aria-hidden="true">
+                  <path d="M2.25 6.75A2.25 2.25 0 014.5 4.5h15a2.25 2.25 0 012.25 2.25v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75zm1.5.636v9.864c0 .414.336.75.75.75h15a.75.75 0 00.75-.75V7.386l-7.736 5.305a.75.75 0 01-.848 0L3.75 7.386zm15.994-1.386H4.256L12 11.305 19.744 6z"/>
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-white font-semibold text-sm leading-tight">Email</p>
+                <p class="text-brand-sand/50 text-xs mt-0.5 tracking-wide">{contact.email}</p>
+              </div>
+              <svg class="w-4 h-4 text-white/25 group-hover:text-white/60 group-hover:translate-x-0.5 transition-all duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
